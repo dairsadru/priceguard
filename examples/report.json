@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "counts": {
+    "NEW": 0,
+    "UPDATE": 1,
+    "UNCHANGED": 1,
+    "ERROR": 0,
+    "REVIEW": 3
+  },
+  "rows": [
+    {
+      "sku": "GL-05",
+      "name": "Клей 5 кг",
+      "unit": "шт",
+      "line": 2,
+      "previous": 45000,
+      "proposed": 39000,
+      "catalogLine": 2,
+      "oldName": "Клей 5 кг",
+      "oldUnit": "шт",
+      "status": "REVIEW",
+      "reason": "protected"
+    },
+    {
+      "sku": "GL-25",
+      "name": "Клей 25 кг",
+      "unit": "шт",
+      "line": 3,
+      "previous": 140000,
+      "proposed": 146000,
+      "catalogLine": 3,
+      "oldName": "Клей 25 кг",
+      "oldUnit": "шт",
+      "status": "UPDATE",
+      "reason": "price"
+    },
+    {
+      "sku": "PR-10",
+      "name": "Грунтовка 10 л",
+      "unit": "шт",
+      "line": 4,
+      "previous": 90000,
+      "proposed": 88000,
+      "catalogLine": 4,
+      "oldName": "Грунтовка 10 л",
+      "oldUnit": "шт",
+      "status": "REVIEW",
+      "reason": "duplicate"
+    },
+    {
+      "sku": "PR-10",
+      "name": "Грунтовка 10 л",
+      "unit": "шт",
+      "line": 5,
+      "previous": 90000,
+      "proposed": 93000,
+      "catalogLine": 4,
+      "oldName": "Грунтовка 10 л",
+      "oldUnit": "шт",
+      "status": "REVIEW",
+      "reason": "duplicate"
+    },
+    {
+      "sku": "BR-50",
+      "name": "Кисть 50 мм",
+      "unit": "шт",
+      "line": 6,
+      "previous": 12000,
+      "proposed": 12000,
+      "catalogLine": 5,
+      "oldName": "Кисть 50 мм",
+      "oldUnit": "шт",
+      "status": "UNCHANGED",
+      "reason": "same"
+    }
+  ]
+}

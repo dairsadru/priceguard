@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<title>PriceGuard</title>
+<link rel="icon" href="data:,">
+<style>:root {
+  --ink: #172e31;
+  --sub: #576c71;
+  --line: #dce4e4;
+  --accent: #086655;
+  --base: #f3f6f6;
+  --mint: #e7f6f0;
+  --paper: #fff;
+  --radius: 14px;
+  font:
+    15px / 1.45 "Segoe UI",
+    Arial,
+    sans-serif;
+  color: var(--ink);
+  background: var(--base);
+  font-variant-numeric: tabular-nums;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  background: white;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 38px;
+  padding: 8px 14px;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+button:hover {
+  background: #edf5f2;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid #197db7;
+  outline-offset: 3px;
+}
+[hidden] {
+  display: none !important;
+}
+.wrap {
+  width: min(1104px, 92%);
+  margin: auto;
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+.bar,
+.brand,
+.offline,
+.hero,
+.actions,
+.files,
+.toolbar,
+.search,
+.pager,
+footer,
+footer span,
+.languages,
+.modalTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.bar {
+  height: 72px;
+  gap: 24px;
+}
+.brand {
+  font-weight: 750;
+  font-size: 23px;
+  letter-spacing: -0.9px;
+  gap: 9px;
+}
+.brand svg {
+  width: 31px;
+}
+.offline {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 500;
+  gap: 5px;
+}
+.plain {
+  background: transparent;
+  border: 0;
+  color: var(--sub);
+  padding: 6px;
+  min-height: 32px;
+}
+.plain:hover {
+  color: var(--ink);
+}
+#help {
+  margin-left: auto;
+}
+.languages {
+  gap: 2px;
+  background: var(--base);
+  padding: 3px;
+  border-radius: 9px;
+}
+.languages button {
+  font-size: 12px;
+  border: 0;
+  min-height: 29px;
+  padding: 3px 10px;
+  color: var(--sub);
+  background: transparent;
+  border-radius: 6px;
+}
+.languages [aria-pressed="true"] {
+  color: var(--ink);
+  background: white;
+  box-shadow: 0 1px 3px #00282426;
+}
+i,
+.arrow {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+i svg,
+.arrow svg,
+.badge svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hero,
+.toolbar,
+footer,
+.modalTitle {
+  justify-content: space-between;
+}
+.hero {
+  padding: 32px 0 23px;
+}
+h1 {
+  font-size: clamp(28px, 3vw, 36px);
+  line-height: 1.2;
+  font-weight: 680;
+  letter-spacing: -1.2px;
+}
+h2 {
+  font-size: 20px;
+  letter-spacing: -0.4px;
+  font-weight: 650;
+}
+p {
+  color: var(--sub);
+  font-size: 14px;
+  margin-top: 7px;
+}
+.actions {
+  flex-wrap: wrap;
+}
+.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+  min-height: 44px;
+  padding: 10px 18px;
+}
+.primary:hover {
+  background: #064c40;
+}
+.files {
+  gap: 20px;
+  position: relative;
+  margin-bottom: 24px;
+}
+.file {
+  flex: 1;
+  min-width: 0;
+  background: white;
+  justify-content: flex-start;
+  padding: 20px 24px;
+  gap: 16px;
+  text-align: left;
+  border-radius: var(--radius);
+  box-shadow: 0 2px 4px #0e242405;
+}
+.file:hover,
+.file.over {
+  border-color: var(--accent);
+  background: #f8fffc;
+}
+.filename {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+.filename span {
+  font-size: 13px;
+  color: var(--sub);
+  font-weight: 500;
+}
+.filename b {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.25px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+i[data-icon="book"] {
+  height: 48px;
+  width: 48px;
+  background: var(--mint);
+  color: var(--accent);
+  border-radius: 12px;
+}
+i[data-icon="book"] svg {
+  width: 28px;
+  height: 28px;
+  stroke-width: 1.45;
+}
+.supply i[data-icon="book"] {
+  color: #345fa7;
+  background: #eaf1ff;
+}
+i[data-icon="upload"] {
+  margin-left: auto;
+  color: var(--sub);
+  border: 1px solid var(--line);
+  padding: 8px;
+  border-radius: 8px;
+}
+.file:first-child {
+  padding-right: 36px;
+}
+.supply {
+  padding-left: 36px;
+}
+.compare {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--base);
+  border: 1px solid var(--line);
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 100%;
+  color: var(--sub);
+}
+.results {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 5px #0e242405;
+  overflow: hidden;
+}
+.toolbar {
+  padding: 21px 24px 12px;
+}
+.search {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  gap: 8px;
+  padding: 8px 12px;
+  color: var(--sub);
+}
+.search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px #09665326;
+}
+#query {
+  outline: 0;
+  background: transparent;
+  border: none;
+  width: 225px;
+  min-width: 0;
+  padding: 0;
+  font-size: 14px;
+  color: var(--ink);
+}
+#query::placeholder {
+  color: var(--sub);
+}
+#filters {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 24px 16px;
+  flex-wrap: wrap;
+}
+#filters button {
+  padding: 6px 11px;
+  min-height: 35px;
+  font-size: 13px;
+  gap: 8px;
+  color: var(--sub);
+  border-color: transparent;
+}
+#filters span {
+  background: var(--tint, #f0f3f4);
+  color: var(--tone, var(--sub));
+  font-size: 12px;
+  min-width: 21px;
+  padding: 2px 5px;
+  border-radius: 6px;
+  line-height: 1.4;
+}
+#filters button[aria-pressed="true"] {
+  color: white;
+  background: #193c3b;
+}
+#filters button[aria-pressed="true"] span {
+  color: white;
+  background: #ffffff30;
+}
+.track {
+  display: flex;
+  gap: 2px;
+}
+.track div {
+  height: 3px;
+  background: var(--stripe);
+}
+.REVIEW {
+  --tone: #8c5005;
+  --tint: #fff2d6;
+  --stripe: #eeb851;
+}
+.UPDATE {
+  --tone: #086049;
+  --tint: #def5eb;
+  --stripe: #27a480;
+}
+.UNCHANGED {
+  --tone: #54626f;
+  --tint: #edf1f4;
+  --stripe: #bac7cd;
+}
+.NEW {
+  --tone: #285698;
+  --tint: #e5efff;
+  --stripe: #619af0;
+}
+.ERROR {
+  --tone: #aa3438;
+  --tint: #ffebed;
+  --stripe: #e25c5f;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+th,
+td {
+  text-align: right;
+  border-bottom: 1px solid #e8eded;
+  padding: 13px 10px;
+}
+th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sub);
+  background: #f7f9f9;
+  padding-block: 11px;
+}
+th:first-child,
+.name {
+  padding-left: 24px;
+  text-align: left;
+  width: 29%;
+}
+th:nth-child(5),
+.decision {
+  text-align: left;
+  padding-left: 4%;
+  width: 26%;
+}
+th:last-child,
+.arrow {
+  width: 48px;
+}
+.arrow {
+  display: table-cell;
+  text-align: left;
+  color: var(--sub);
+}
+.item {
+  cursor: pointer;
+}
+.item:hover,
+.open,
+.extra {
+  background: #f7fbfa;
+}
+.open .arrow svg {
+  transform: rotate(90deg);
+}
+.name button {
+  display: block;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  font-size: 15px;
+}
+.name button:hover {
+  color: var(--accent);
+}
+small {
+  font-size: 12px;
+  color: var(--sub);
+  display: block;
+  font-weight: 400;
+  margin-top: 4px;
+}
+.name small {
+  font-family: Consolas, monospace;
+}
+.amount {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.badge {
+  color: var(--tone);
+  background: var(--tint);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 650;
+}
+.badge svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2;
+}
+.extra td {
+  text-align: left;
+  overflow-wrap: anywhere;
+  padding: 16px 24px;
+  border-left: 3px solid var(--accent);
+  font-size: 14px;
+}
+.pager {
+  padding: 12px 24px;
+  font-size: 13px;
+  color: var(--sub);
+}
+#counter {
+  margin-right: auto;
+}
+footer {
+  font-size: 13px;
+  color: var(--sub);
+  padding: 16px 0 26px;
+}
+footer span {
+  gap: 6px;
+}
+footer button.plain {
+  font-size: 12px;
+}
+#msg,
+#empty {
+  padding: 24px;
+  color: var(--sub);
+}
+#msg {
+  padding: 14px 18px;
+  background: var(--mint);
+  border-radius: 10px;
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+#msg.bad {
+  background: #ffebed;
+  color: #922d2f;
+}
+dialog {
+  max-width: min(550px, 92vw);
+  border: none;
+  box-shadow: 0 20px 90px #0e24242e;
+  border-radius: 16px;
+  color: var(--ink);
+  padding: 24px;
+}
+dialog::backdrop {
+  background: #102b3080;
+}
+dialog p {
+  margin: 16px 0;
+}
+dialog .actions {
+  margin-top: 12px;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+@media (max-width: 920px) {
+  .bar {
+    gap: 12px;
+  }
+  .offline {
+    display: none;
+  }
+  .file,
+  .file:first-child,
+  .supply {
+    padding: 16px;
+    gap: 10px;
+  }
+  .file:first-child {
+    padding-right: 24px;
+  }
+  .supply {
+    padding-left: 24px;
+  }
+  .hero .actions {
+    justify-content: flex-end;
+  }
+  .amount {
+    font-size: 14px;
+  }
+  th:nth-child(5),
+  .decision {
+    padding-left: 12px;
+    width: 25%;
+  }
+  th:first-child,
+  .name {
+    width: 26%;
+    padding-left: 16px;
+  }
+  th:last-child,
+  .arrow {
+    width: 30px;
+    padding: 4px;
+  }
+  .hero {
+    flex-wrap: wrap;
+  }
+  .toolbar,
+  #filters {
+    padding-inline: 16px;
+  }
+}
+@media (max-width: 700px) {
+  .wrap {
+    width: 94%;
+  }
+  .bar {
+    height: 60px;
+    gap: 8px;
+  }
+  .brand {
+    font-size: 19px;
+    gap: 6px;
+  }
+  .brand svg {
+    width: 25px;
+  }
+  #help span {
+    display: none;
+  }
+  .languages button {
+    padding: 3px 8px;
+  }
+  .hero {
+    padding: 21px 2px 16px;
+  }
+  .actions {
+    gap: 6px;
+  }
+  .primary {
+    min-height: 38px;
+    font-size: 13px;
+    padding: 9px 12px;
+  }
+  .files {
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .file,
+  .file:first-child,
+  .supply {
+    width: 100%;
+    padding: 11px 14px;
+    gap: 12px;
+  }
+  .compare {
+    display: none;
+  }
+  i[data-icon="book"] {
+    width: 38px;
+    height: 38px;
+  }
+  .filename b {
+    font-size: 15px;
+  }
+  .filename span {
+    font-size: 12px;
+  }
+  .toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 15px 13px 10px;
+  }
+  .search,
+  #query {
+    width: 100%;
+  }
+  #filters {
+    gap: 3px;
+    padding: 0 8px 10px;
+  }
+  #filters button {
+    gap: 5px;
+    padding: 4px 6px;
+    font-size: 12px;
+  }
+  thead {
+    display: none;
+  }
+  table,
+  tbody {
+    display: block;
+  }
+  .item {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 15px 13px;
+    gap: 12px 4px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .item td {
+    padding: 0;
+    width: auto;
+    border: 0;
+    text-align: left;
+    min-width: 0;
+  }
+  .name {
+    grid-column: 1 / -1;
+    padding-right: 25px !important;
+  }
+  .decision {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .badge {
+    flex-shrink: 0;
+  }
+  .decision small {
+    margin-top: 0;
+  }
+  .amount:before {
+    content: attr(data-label);
+    font-size: 11px;
+    color: var(--sub);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .arrow {
+    position: absolute;
+    top: 15px;
+    right: 9px;
+  }
+  .extra,
+  .extra td {
+    display: block;
+  }
+  .extra td {
+    padding: 14px;
+  }
+  .pager {
+    padding: 12px;
+  }
+  footer {
+    flex-direction: column;
+    gap: 3px;
+  }
+  .hero .actions {
+    justify-content: flex-start;
+  }
+  .name button {
+    font-size: 15px;
+  }
+}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+ <div class="brand"><svg width="35" height="38" viewBox="0 0 36 40" aria-hidden="true"><path fill="#096653" d="M18 1 34 7v11q0 13-16 21Q2 31 2 18V7Z"/><path fill="#118270" d="M18 1v38Q2 31 2 18V7Z"/><path d="m10 19 5 5 11-12" fill="none" stroke="#fff" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>PriceGuard</div>
+ <span class="offline"><i data-icon="lock"></i><span data-t="offline"></span></span>
+ <button id="help" class="plain"><i data-icon="help"></i><span data-t="help"></span></button>
+ <div class="languages"><button id="ru" lang="ru">RU</button><button id="en" lang="en">EN</button></div>
+</div></header>
+<main class="wrap">
+ <div class="hero">
+  <div><h1 data-t="title"></h1><p id="subtitle"></p></div>
+  <div class="actions">
+   <button id="reset" class="plain" hidden><i data-icon="reset"></i><span data-t="reset"></span></button>
+   <button class="primary" id="download"><i data-icon="download"></i><span data-t="export"></span></button>
+  </div>
+ </div>
+ <section class="files">
+  <button class="file" id="catalog"><i data-icon="book"></i><span class="filename"><span data-t="catalog"></span><b id="catName"></b></span><i data-icon="upload"></i></button>
+  <input hidden type="file" id="file0" accept=".csv,.xlsx,.tsv">
+  <span class="compare" aria-hidden="true"><i data-icon="compare"></i></span>
+  <button class="file supply" id="supplier"><i data-icon="book"></i><span class="filename"><span data-t="supplier"></span><b id="supName"></b></span><i data-icon="upload"></i></button>
+  <input hidden type="file" id="file1" accept=".csv,.xlsx,.tsv">
+ </section>
+ <div id="msg" role="alert" hidden></div>
+ <section class="results">
+   <div class="toolbar">
+    <h2 data-t="results"></h2>
+    <div class="search"><i data-icon="search"></i><input id="query" type="search" maxlength="160"></div>
+   </div>
+   <div id="filters"></div>
+   <div class="track" aria-hidden="true" id="track"></div>
+   <table><thead><tr><th data-t="product"></th><th data-t="old"></th><th data-t="newPrice"></th><th data-t="diff"></th><th data-t="result"></th><th aria-label="Details"></th></tr></thead><tbody id="rows"></tbody></table>
+   <div id="empty" hidden></div>
+   <div class="pager"><span id="counter" role="status"></span><button id="prev" hidden>←</button><button id="next" hidden>→</button></div>
+ </section>
+ <footer><span><i data-icon="lock"></i><span data-t="local"></span></span><button id="legal" class="plain">PriceGuard 0.1.0 · MIT</button></footer>
+</main>
+<dialog id="dialog" aria-labelledby="modalHeading"><div class="modalTitle"><h2 id="modalHeading"></h2><button id="close" aria-label="Close">×</button></div><div id="contents"></div></dialog>
+<script>"use strict";(()=>{var tn=Object.create;var ti=Object.defineProperty;var en=Object.getOwnPropertyDescriptor;var nn=Object.getOwnPropertyNames;var rn=Object.getPrototypeOf,sn=Object.prototype.hasOwnProperty;var an=(e,t,i)=>()=>{if(i)throw i[0];try{return e&&(t=e(e=0)),t}catch(n){throw i=[n],n}};var Yt=(e,t)=>()=>{try{return t||e((t={exports:{}}).exports,t),t.exports}catch(i){throw t=0,i}};var on=(e,t,i,n)=>{if(t&&typeof t=="object"||typeof t=="function")for(let r of nn(t))!sn.call(e,r)&&r!==i&&ti(e,r,{get:()=>t[r],enumerable:!(n=en(t,r))||n.enumerable});return e};var ei=(e,t,i)=>(i=e!=null?tn(rn(e)):{},on(t||!e||!e.__esModule?ti(i,"default",{value:e,enumerable:!0}):i,e));var ct,V=an(()=>{ct=["sku;name;unit;price;source\nGL-05;\u041A\u043B\u0435\u0439 5 \u043A\u0433;\u0448\u0442;450;manual\nGL-25;\u041A\u043B\u0435\u0439 25 \u043A\u0433;\u0448\u0442;1400;import\nPR-10;\u0413\u0440\u0443\u043D\u0442\u043E\u0432\u043A\u0430 10 \u043B;\u0448\u0442;900;import\nBR-50;\u041A\u0438\u0441\u0442\u044C 50 \u043C\u043C;\u0448\u0442;120;import\n","sku;name;unit;price\nGL-05;\u041A\u043B\u0435\u0439 5 \u043A\u0433;\u0448\u0442;390\nGL-25;\u041A\u043B\u0435\u0439 25 \u043A\u0433;\u0448\u0442;1460\nPR-10;\u0413\u0440\u0443\u043D\u0442\u043E\u0432\u043A\u0430 10 \u043B;\u0448\u0442;880\nPR-10;\u0413\u0440\u0443\u043D\u0442\u043E\u0432\u043A\u0430 10 \u043B;\u0448\u0442;930\nBR-50;\u041A\u0438\u0441\u0442\u044C 50 \u043C\u043C;\u0448\u0442;120\n"]});var ii=Yt((Ce,Ae)=>{V();((e,t)=>{typeof define=="function"&&define.amd?define([],t):typeof Ae=="object"&&typeof Ce<"u"?Ae.exports=t():e.Papa=t()})(Ce,function e(){var t=typeof self<"u"?self:typeof window<"u"?window:t!==void 0?t:{},i=!t.document&&!!t.postMessage,n=t.IS_PAPA_WORKER||!1,r={},l=0,o={};function u(a){return a.charCodeAt(0)===65279?a.slice(1):a}function c(a){this._handle=null,this._finished=!1,this._completed=!1,this._halted=!1,this._input=null,this._baseIndex=0,this._partialLine="",this._rowCount=0,this._start=0,this._nextChunk=null,this.isFirstChunk=!0,this._completeResults={data:[],errors:[],meta:{}},function(s){var h=N(s);h.chunkSize=parseInt(h.chunkSize),s.step||s.chunk||(h.chunkSize=null),this._handle=new K(h),(this._handle.streamer=this)._config=h}.call(this,a),this.parseChunk=function(s,h){var p=parseInt(this._config.skipFirstNLines)||0;if(this.isFirstChunk&&0<p){let y=this._config.newline;y||(d=this._config.quoteChar||'"',y=this._handle.guessLineEndings(s,d)),s=[...s.split(y).slice(p)].join(y)}this.isFirstChunk&&z(this._config.beforeFirstChunk)&&(d=this._config.beforeFirstChunk(s))!==void 0&&(s=d),this.isFirstChunk=!1,this._halted=!1;var p=this._partialLine+s,d=(this._partialLine="",this._handle.parse(p,this._baseIndex,!this._finished));if(!this._handle.paused()&&!this._handle.aborted()){if(s=d.meta.cursor,p=(this._finished||(this._partialLine=p.substring(s-this._baseIndex),this._baseIndex=s),d&&d.data&&(this._rowCount+=d.data.length),this._finished||this._config.preview&&this._rowCount>=this._config.preview),n)t.postMessage({results:d,workerId:o.WORKER_ID,finished:p});else if(z(this._config.chunk)&&!h){if(this._config.chunk(d,this._handle),this._handle.paused()||this._handle.aborted())return void(this._halted=!0);this._completeResults=d=void 0}return this._config.step||this._config.chunk||(this._completeResults.data=this._completeResults.data.concat(d.data),this._completeResults.errors=this._completeResults.errors.concat(d.errors),this._completeResults.meta=d.meta),this._completed||!p||!z(this._config.complete)||d&&d.meta.aborted||(this._config.complete(this._completeResults,this._input),this._completed=!0),p||d&&d.meta.paused||this._nextChunk(),d}this._halted=!0},this._sendError=function(s){z(this._config.error)?this._config.error(s):n&&this._config.error&&t.postMessage({workerId:o.WORKER_ID,error:s,finished:!1})}}function v(a){var s;(a=a||{}).chunkSize||(a.chunkSize=o.RemoteChunkSize),c.call(this,a),this._nextChunk=i?function(){this._readChunk(),this._chunkLoaded()}:function(){this._readChunk()},this.stream=function(h){this._input=h,this._nextChunk()},this._readChunk=function(){if(this._finished)this._chunkLoaded();else{if(s=new XMLHttpRequest,this._config.withCredentials&&(s.withCredentials=this._config.withCredentials),i||(s.onload=O(this._chunkLoaded,this),s.onerror=O(this._chunkError,this)),s.ontimeout=O(this._chunkTimeout,this),s.open(this._config.downloadRequestBody?"POST":"GET",this._input,!i),this._config.downloadTimeout&&!i&&(s.timeout=this._config.downloadTimeout),this._config.downloadRequestHeaders){var h,p=this._config.downloadRequestHeaders;for(h in p)s.setRequestHeader(h,p[h])}var d;this._config.chunkSize&&(d=this._start+this._config.chunkSize-1,s.setRequestHeader("Range","bytes="+this._start+"-"+d));try{s.send(this._config.downloadRequestBody)}catch(y){this._chunkError(y.message)}i&&s.status===0&&this._chunkError()}},this._chunkLoaded=function(){s.readyState===4&&(s.status<200||400<=s.status?this._chunkError():(this._start+=this._config.chunkSize||s.responseText.length,this._finished=!this._config.chunkSize||this._start>=(h=>(h=h.getResponseHeader("Content-Range"))!==null?parseInt(h.substring(h.lastIndexOf("/")+1)):-1)(s),this.parseChunk(s.responseText)))},this._chunkError=function(h){h=s.statusText||h,this._sendError(new Error(h))},this._chunkTimeout=function(){this._chunkError("Request timed out after "+this._config.downloadTimeout+"ms")}}function E(a){(a=a||{}).chunkSize||(a.chunkSize=o.LocalChunkSize),c.call(this,a);var s,h,p=typeof FileReader<"u";this.stream=function(d){this._input=d,h=d.slice||d.webkitSlice||d.mozSlice,p?((s=new FileReader).onload=O(this._chunkLoaded,this),s.onerror=O(this._chunkError,this)):s=new FileReaderSync,this._nextChunk()},this._nextChunk=function(){this._finished||this._config.preview&&!(this._rowCount<this._config.preview)||this._readChunk()},this._readChunk=function(){var d=this._input,y=(this._config.chunkSize&&(y=Math.min(this._start+this._config.chunkSize,this._input.size),d=h.call(d,this._start,y)),s.readAsText(d,this._config.encoding));p||this._chunkLoaded({target:{result:y}})},this._chunkLoaded=function(d){this._start+=this._config.chunkSize,this._finished=!this._config.chunkSize||this._start>=this._input.size,this.parseChunk(d.target.result)},this._chunkError=function(){this._sendError(s.error)}}function f(a){var s;c.call(this,a=a||{}),this.stream=function(h){return s=h,this._nextChunk()},this._nextChunk=function(){var h,p;if(!this._finished)return h=this._config.chunkSize,s=h?(p=s.substring(0,h),s.substring(h)):(p=s,""),this._finished=!s,this.parseChunk(p)}}function m(a){c.call(this,a=a||{});var s=[],h=!0,p=!1;this.pause=function(){c.prototype.pause.apply(this,arguments),this._input.pause()},this.resume=function(){c.prototype.resume.apply(this,arguments),this._input.resume()},this.stream=function(d){this._input=d,this._input.on("data",this._streamData),this._input.on("end",this._streamEnd),this._input.on("error",this._streamError)},this._checkIsFinished=function(){p&&s.length===1&&(this._finished=!0)},this._nextChunk=function(){this._checkIsFinished(),s.length?this.parseChunk(s.shift()):h=!0},this._streamData=O(function(d){try{s.push(typeof d=="string"?d:d.toString(this._config.encoding)),h&&(h=!1,this._checkIsFinished(),this.parseChunk(s.shift()))}catch(y){this._streamError(y)}},this),this._streamError=O(function(d){this._streamCleanUp(),this._sendError(d)},this),this._streamEnd=O(function(){this._streamCleanUp(),p=!0,this._streamData("")},this),this._streamCleanUp=O(function(){this._input.removeListener("data",this._streamData),this._input.removeListener("end",this._streamEnd),this._input.removeListener("error",this._streamError)},this)}function K(a){var s,h,p,d,y=Math.pow(2,53),it=-y,Et=/^\s*-?(\d+\.?|\.\d+|\d+\.\d+)([eE][-+]?\d+)?\s*$/,yt=/^((\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d:[0-5]\d\.\d+([+-][0-2]\d:[0-5]\d|Z))|(\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d:[0-5]\d([+-][0-2]\d:[0-5]\d|Z))|(\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d([+-][0-2]\d:[0-5]\d|Z)))$/,P=this,Z=0,x=0,nt=!1,w=!1,F=[],g={data:[],errors:[],meta:{}};function Q(R){return a.skipEmptyLines==="greedy"?R.join("").trim()==="":R.length===1&&R[0].length===0}function k(){if(g&&p&&(ot("Delimiter","UndetectableDelimiter","Unable to auto-detect delimiting character; defaulted to '"+o.DefaultDelimiter+"'"),p=!1),a.skipEmptyLines&&(g.data=g.data.filter(function(B){return!Q(B)})),W()){let B=function(Y){F.push(Y)};var S=B;if(g)if(Array.isArray(g.data[0])){for(var R=0;W()&&R<g.data.length;R++)g.data[R].forEach(B);g.data.splice(0,1)}else g.data.forEach(B)}function D(B,Y){for(var $=a.header?{}:[],b=0;b<B.length;b++){var T=b,ut=B[b],ut=((M,X)=>(rt=>(a.dynamicTypingFunction&&a.dynamicTyping[rt]===void 0&&(a.dynamicTyping[rt]=a.dynamicTypingFunction(rt)),(a.dynamicTyping[rt]||a.dynamicTyping)===!0))(M)?X==="true"||X==="TRUE"||X!=="false"&&X!=="FALSE"&&((rt=>{if(Et.test(rt)&&(rt=parseFloat(rt),it<rt&&rt<y))return 1})(X)?parseFloat(X):yt.test(X)?new Date(X):X===""?null:X):X)(T=a.header?b>=F.length?"__parsed_extra":F[b]:T,ut=a.transform?a.transform(ut,T):ut);T==="__parsed_extra"?($[T]=$[T]||[],$[T].push(ut)):$[T]=ut}return a.header&&(b>F.length?ot("FieldMismatch","TooManyFields","Too many fields: expected "+F.length+" fields but parsed "+b,x+Y):b<F.length&&ot("FieldMismatch","TooFewFields","Too few fields: expected "+F.length+" fields but parsed "+b,x+Y)),$}var H;g&&(a.header||a.dynamicTyping||a.transform)&&(H=1,!g.data.length||Array.isArray(g.data[0])?(g.data=g.data.map(D),H=g.data.length):g.data=D(g.data,0),a.header&&g.meta&&(g.meta.fields=F),x+=H)}function W(){return a.header&&F.length===0}function ot(R,D,H,S){R={type:R,code:D,message:H},S!==void 0&&(R.row=S),g.errors.push(R)}z(a.step)&&(d=a.step,a.step=function(R){g=R,W()?k():(k(),g.data.length!==0&&(Z+=R.data.length,a.preview&&Z>a.preview?h.abort():(g.data=g.data[0],d(g,P))))}),this.parse=function(R,D,H){var S=a.quoteChar||'"',S=(a.newline||(a.newline=this.guessLineEndings(R,S)),p=!1,a.delimiter?z(a.delimiter)&&(a.delimiter=a.delimiter(R),g.meta.delimiter=a.delimiter):((S=((B,Y,$,b,T)=>{var ut,M,X,rt;T=T||[",","	","|",";",o.RECORD_SEP,o.UNIT_SEP];for(var Ht=0;Ht<T.length;Ht++){for(var _t,Zt=T[Ht],ht=0,Tt=0,st=0,dt=(X=void 0,new et({comments:b,delimiter:Zt,newline:Y,preview:10}).parse(B)),Nt=0;Nt<dt.data.length;Nt++)$&&Q(dt.data[Nt])?st++:(_t=dt.data[Nt].length,Tt+=_t,X===void 0?X=_t:0<_t&&(ht+=Math.abs(_t-X),X=_t));0<dt.data.length&&(Tt/=dt.data.length-st),1.99<Tt&&(M===void 0||ht<M||ht===M&&rt<Tt)&&(M=ht,ut=Zt,rt=Tt)}return{successful:!!(a.delimiter=ut),bestDelimiter:ut}})(R,a.newline,a.skipEmptyLines,a.comments,a.delimitersToGuess)).successful?a.delimiter=S.bestDelimiter:(p=!0,a.delimiter=o.DefaultDelimiter),g.meta.delimiter=a.delimiter),N(a));return S.header=W(),a.preview&&a.header&&S.preview++,s=R,h=new et(S),g=h.parse(s,D,H),k(),nt?{meta:{paused:!0}}:g||{meta:{paused:!1}}},this.paused=function(){return nt},this.pause=function(){nt=!0,h.abort(),s=z(a.chunk)?"":s.substring(h.getCharIndex())},this.resume=function(){P.streamer._halted?(nt=!1,P.streamer.parseChunk(s,!0)):setTimeout(P.resume,3)},this.aborted=function(){return w},this.abort=function(){w=!0,h.abort(),g.meta.aborted=!0,z(a.complete)&&a.complete(g),s=""},this.guessLineEndings=function(B,S){B=B.substring(0,1048576);var S=new RegExp(U(S)+"([^]*?)"+U(S),"gm"),H=(B=B.replace(S,"")).split("\r"),S=B.split("\n"),B=1<S.length&&S[0].length<H[0].length;if(H.length===1||B)return"\n";for(var Y=0,$=0;$<H.length;$++)H[$][0]==="\n"&&Y++;return Y>=H.length/2?"\r\n":"\r"}}function U(a){return a.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}function et(a){var s=(a=a||{}).delimiter,h=a.newline,p=a.comments,d=a.step,y=a.preview,it=a.fastMode,Et=null,yt=!1,P=a.quoteChar==null?'"':a.quoteChar,Z=P;if(a.escapeChar!==void 0&&(Z=a.escapeChar),(typeof s!="string"||s===""||-1<o.BAD_DELIMITERS.indexOf(s))&&(s=","),p===s)throw new Error("Comment character same as delimiter");p===!0?p="#":(typeof p!="string"||-1<o.BAD_DELIMITERS.indexOf(p))&&(p=!1),h!=="\n"&&h!=="\r"&&h!=="\r\n"&&(h="\n");var x=0,nt=!1;this.parse=function(w,F,g){if(typeof w!="string")throw new Error("Input must be a string");var Q=w.length,k=s.length,W=h.length,ot=p.length,R=z(d),D=[],H=[],S=[],B=x=0;if(!w)return ht();if(it||it!==!1&&w.indexOf(P)===-1){for(var Y=w.split(h),$=0;$<Y.length;$++){if(S=Y[$],x+=S.length,$!==Y.length-1)x+=h.length;else if(g)return ht();if(!p||S.substring(0,ot)!==p){if(R){if(D=[],rt(S.split(s)),Tt(),nt)return ht()}else rt(S.split(s));if(y&&y<=$)return D=D.slice(0,y),ht(!0)}}return ht()}for(var b=w.indexOf(s,x),T=w.indexOf(h,x),ut=new RegExp(U(Z)+U(P),"g"),M=w.indexOf(P,x);;)if(w[x]===P)for(M=x,x++;;){if((M=w.indexOf(P,M+1))===-1)return g||H.push({type:"Quotes",code:"MissingQuotes",message:"Quoted field unterminated",row:D.length,index:x}),_t();if(M===Q-1)return _t(w.substring(x,M).replace(ut,P));if(P===Z&&w[M+1]===Z)M++;else if(P===Z||M===0||w[M-1]!==Z){b!==-1&&b<M+1&&(b=w.indexOf(s,M+1));var X=Ht((T=T!==-1&&T<M+1?w.indexOf(h,M+1):T)===-1?b:Math.min(b,T));if(w.substr(M+1+X,k)===s){S.push(w.substring(x,M).replace(ut,P)),w[x=M+1+X+k]!==P&&(M=w.indexOf(P,x)),b!==-1&&b<x&&(b=w.indexOf(s,x)),T!==-1&&T<x&&(T=w.indexOf(h,x));break}if(X=Ht(T),w.substring(M+1+X,M+1+X+W)===h){if(S.push(w.substring(x,M).replace(ut,P)),Zt(M+1+X+W),b!==-1&&b<x&&(b=w.indexOf(s,x)),M=w.indexOf(P,x),R&&(Tt(),nt))return ht();if(y&&D.length>=y)return ht(!0);break}H.push({type:"Quotes",code:"InvalidQuotes",message:"Trailing quote on quoted field is malformed",row:D.length,index:x}),M++}}else if(p&&S.length===0&&w.substring(x,x+ot)===p){if(T===-1)return ht();x=T+W,T=w.indexOf(h,x),b!==-1&&b<x&&(b=w.indexOf(s,x))}else if(b!==-1&&(b<T||T===-1))S.push(w.substring(x,b)),x=b+k,b=w.indexOf(s,x);else{if(T===-1)break;if(S.push(w.substring(x,T)),Zt(T+W),R&&(Tt(),nt))return ht();if(y&&D.length>=y)return ht(!0)}return _t();function rt(st){D.push(st),B=x}function Ht(st){var dt=0;return dt=st!==-1&&(st=w.substring(M+1,st))&&st.trimStart()===""?st.length:dt}function _t(st){return g||(st===void 0&&(st=w.substring(x)),S.push(st),x=Q,rt(S),R&&Tt()),ht()}function Zt(st){x=st,rt(S),S=[],T=w.indexOf(h,x)}function ht(st){if(a.header&&!F&&D.length&&!yt){var dt=D[0],Nt=Object.create(null),Ee=new Set(dt);let Je=!1;for(let $t=0;$t<dt.length;$t++){let Ft=u(dt[$t]);if(Nt[Ft=z(a.transformHeader)?a.transformHeader(Ft,$t):Ft]){let Qt,ye=Nt[Ft];for(;Qt=Ft+"_"+ye,ye++,Ee.has(Qt););Ee.add(Qt),dt[$t]=Qt,Nt[Ft]=ye,Je=!0,(Et=Et===null?{}:Et)[Qt]=Ft}else Nt[Ft]=1,dt[$t]=Ft;Ee.add(Ft)}Je&&console.warn("Duplicate headers found and renamed."),yt=!0}return{data:D,errors:H,meta:{delimiter:s,linebreak:h,aborted:nt,truncated:!!st,cursor:B+(F||0),renamedHeaders:Et}}}function Tt(){d(ht()),D=[],H=[]}},this.abort=function(){nt=!0},this.getCharIndex=function(){return x}}function at(a){var s=a.data,h=r[s.workerId],p=!1;if(s.error)h.userError(s.error,s.file);else if(s.results&&s.results.data){var d={abort:function(){p=!0,wt(s.workerId,{data:[],errors:[],meta:{aborted:!0}})},pause:A,resume:A};if(z(h.userStep)){for(var y=0;y<s.results.data.length&&(h.userStep({data:s.results.data[y],errors:s.results.errors,meta:s.results.meta},d),!p);y++);delete s.results}else z(h.userChunk)&&(h.userChunk(s.results,d,s.file),delete s.results)}s.finished&&!p&&wt(s.workerId,s.results)}function wt(a,s){var h=r[a];z(h.userComplete)&&h.userComplete(s),h.terminate(),delete r[a]}function A(){throw new Error("Not implemented.")}function N(a){if(typeof a!="object"||a===null)return a;var s,h=Array.isArray(a)?[]:{};for(s in a)h[s]=N(a[s]);return h}function O(a,s){return function(){a.apply(s,arguments)}}function z(a){return typeof a=="function"}return o.parse=function(a,s){var h=(s=s||{}).dynamicTyping||!1;if(z(h)&&(s.dynamicTypingFunction=h,h={}),s.dynamicTyping=h,s.transform=!!z(s.transform)&&s.transform,s.downloadTimeout!==void 0){var h=parseInt(s.downloadTimeout);if(isNaN(h))throw new Error("Config downloadTimeout value ("+s.downloadTimeout+") not parsable by parseInt(val).");s.downloadTimeout=h}if(!s.worker||!o.WORKERS_SUPPORTED)return h=null,o.NODE_STREAM_INPUT,typeof a=="string"?(a=u(a),h=new(s.download?v:f)(s)):a.readable===!0&&z(a.read)&&z(a.on)?h=new m(s):(t.File&&a instanceof File||a instanceof Object)&&(h=new E(s)),h.stream(a);(h=(()=>{var p;return!!o.WORKERS_SUPPORTED&&(p=(()=>{var d=t.URL||t.webkitURL||null,y=e.toString();return o.BLOB_URL||(o.BLOB_URL=d.createObjectURL(new Blob(["var global = (function() { if (typeof self !== 'undefined') { return self; } if (typeof window !== 'undefined') { return window; } if (typeof global !== 'undefined') { return global; } return {}; })(); global.IS_PAPA_WORKER=true; ","(",y,")();"],{type:"text/javascript"})))})(),(p=new t.Worker(p)).onmessage=at,p.id=l++,r[p.id]=p)})()).userStep=s.step,h.userChunk=s.chunk,h.userComplete=s.complete,h.userError=s.error,s.step=z(s.step),s.chunk=z(s.chunk),s.complete=z(s.complete),s.error=z(s.error),delete s.worker,h.postMessage({input:a,config:s,workerId:h.id})},o.unparse=function(a,s){var h=!1,p=!0,d=",",y="\r\n",it='"',Et=it+it,yt=!1,P=null,Z=!1,x=((()=>{if(typeof s=="object"){if(typeof s.delimiter!="string"||o.BAD_DELIMITERS.filter(function(F){return s.delimiter.indexOf(F)!==-1}).length||(d=s.delimiter),typeof s.quotes!="boolean"&&typeof s.quotes!="function"&&!Array.isArray(s.quotes)||(h=s.quotes),typeof s.skipEmptyLines!="boolean"&&typeof s.skipEmptyLines!="string"||(yt=s.skipEmptyLines),typeof s.newline=="string"&&(y=s.newline),typeof s.quoteChar=="string"&&(it=s.quoteChar,Et=it+it),typeof s.header=="boolean"&&(p=s.header),Array.isArray(s.columns)){if(s.columns.length===0)throw new Error("Option columns is empty");P=s.columns}s.escapeChar!==void 0&&(Et=s.escapeChar+it),s.escapeFormulae instanceof RegExp?Z=s.escapeFormulae:typeof s.escapeFormulae=="boolean"&&s.escapeFormulae&&(Z=/^[=+\-@\t\r].*$/)}})(),new RegExp(U(it),"g"));if(typeof a=="string"&&(a=JSON.parse(a)),Array.isArray(a)){if(!a.length)return nt(P,a,yt);if(Array.isArray(a[0]))return nt(null,a,yt);if(typeof a[0]=="object")return nt(P||Object.keys(a[0]),a,yt)}else if(typeof a=="object")return typeof a.data=="string"&&(a.data=JSON.parse(a.data)),Array.isArray(a.data)&&(a.fields||(a.fields=a.meta&&a.meta.fields||P),a.fields||(a.fields=Array.isArray(a.data[0])?a.fields:typeof a.data[0]=="object"?Object.keys(a.data[0]):[]),Array.isArray(a.data[0])||typeof a.data[0]=="object"||(a.data=[a.data])),nt(a.fields||[],a.data||[],yt);throw new Error("Unable to serialize unrecognized input");function nt(F,g,Q){var k="",W=(typeof F=="string"&&(F=JSON.parse(F)),typeof g=="string"&&(g=JSON.parse(g)),Array.isArray(F)&&0<F.length),ot=!Array.isArray(g[0]);if(W&&p){for(var R=0;R<F.length;R++)0<R&&(k+=d),k+=w(F[R],R);0<g.length&&(k+=y)}for(var D=0;D<g.length;D++){var H=(W?F:g[D]).length,S=!1,B=W?Object.keys(g[D]).length===0:g[D].length===0;if(Q&&!W&&(S=Q==="greedy"?g[D].join("").trim()==="":g[D].length===1&&(g[D][0]==null||g[D][0].length===0)),Q==="greedy"&&W){for(var Y=[],$=0;$<H;$++){var b=ot?F[$]:$;Y.push(g[D][b])}S=Y.join("").trim()===""}if(!S){for(var T=0;T<H;T++){0<T&&!B&&(k+=d);var ut=W&&ot?F[T]:T;k+=w(g[D][ut],T)}D<g.length-1&&(!Q||0<H&&!B)&&(k+=y)}}return k}function w(F,g){var Q,k,W;return F==null?"":F.constructor===Date?isNaN(F.getTime())?"":F.toISOString():(W=!1,Q=F.toString(),Z&&typeof F!="number"&&typeof F!="bigint"&&typeof F!="boolean"&&Z.test(Q)&&(F=Q="'"+Q,W=!0),k=Q.replace(x,Et),(W=W||h===!0||typeof h=="function"&&h(F,g)||Array.isArray(h)&&h[g]||((ot,R)=>{for(var D=0;D<R.length;D++)if(-1<ot.indexOf(R[D]))return!0;return!1})(k,o.BAD_DELIMITERS)||-1<k.indexOf(d)||-1<Q.indexOf(it)||k.charAt(0)===" "||k.charAt(k.length-1)===" ")?it+k+it:k)}},o.RECORD_SEP="",o.UNIT_SEP="",o.BYTE_ORDER_MARK="\uFEFF",o.BAD_DELIMITERS=["\r","\n",'"',o.BYTE_ORDER_MARK],o.WORKERS_SUPPORTED=!i&&!!t.Worker,o.NODE_STREAM_INPUT=1,o.LocalChunkSize=10485760,o.RemoteChunkSize=5242880,o.DefaultDelimiter=",",o.Parser=et,o.ParserHandle=K,o.NetworkStreamer=v,o.FileStreamer=E,o.StringStreamer=f,o.ReadableStreamStreamer=m,n&&(t.onmessage=function(a){a=a.data,o.WORKER_ID===void 0&&a&&(o.WORKER_ID=a.workerId),typeof a.input=="string"?t.postMessage({workerId:o.WORKER_ID,results:o.parse(a.input,a.config),finished:!0}):(t.File&&a.input instanceof File||a.input instanceof Object)&&(a=o.parse(a.input,a.config))&&t.postMessage({workerId:o.WORKER_ID,results:a,finished:!0})}),(v.prototype=Object.create(c.prototype)).constructor=v,(E.prototype=Object.create(c.prototype)).constructor=E,(f.prototype=Object.create(f.prototype)).constructor=f,(m.prototype=Object.create(c.prototype)).constructor=m,o})});var di=Yt(q=>{"use strict";V();Object.defineProperty(q,"__esModule",{value:!0});q.CHAR="	\n\r -\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}";q.S=" 	\r\n";q.NAME_START_CHAR=":A-Z_a-z\xC0-\xD6\xD8-\xF6\xF8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\u{10000}-\u{EFFFF}";q.NAME_CHAR="-"+q.NAME_START_CHAR+".0-9\xB7\u0300-\u036F\u203F-\u2040";q.CHAR_RE=new RegExp("^["+q.CHAR+"]$","u");q.S_RE=new RegExp("^["+q.S+"]+$","u");q.NAME_START_CHAR_RE=new RegExp("^["+q.NAME_START_CHAR+"]$","u");q.NAME_CHAR_RE=new RegExp("^["+q.NAME_CHAR+"]$","u");q.NAME_RE=new RegExp("^["+q.NAME_START_CHAR+"]["+q.NAME_CHAR+"]*$","u");q.NMTOKEN_RE=new RegExp("^["+q.NAME_CHAR+"]+$","u");var Re=9,be=10,Ne=13,ke=32;q.S_LIST=[ke,be,Ne,Re];function Tn(e){return e>=ke&&e<=55295||e===be||e===Ne||e===Re||e>=57344&&e<=65533||e>=65536&&e<=1114111}q.isChar=Tn;function Fn(e){return e===ke||e===be||e===Ne||e===Re}q.isS=Fn;function fi(e){return e>=65&&e<=90||e>=97&&e<=122||e===58||e===95||e===8204||e===8205||e>=192&&e<=214||e>=216&&e<=246||e>=248&&e<=767||e>=880&&e<=893||e>=895&&e<=8191||e>=8304&&e<=8591||e>=11264&&e<=12271||e>=12289&&e<=55295||e>=63744&&e<=64975||e>=65008&&e<=65533||e>=65536&&e<=983039}q.isNameStartChar=fi;function Rn(e){return fi(e)||e>=48&&e<=57||e===45||e===46||e===183||e>=768&&e<=879||e>=8255&&e<=8256}q.isNameChar=Rn});var wi=Yt(I=>{"use strict";V();Object.defineProperty(I,"__esModule",{value:!0});I.CHAR="-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}";I.RESTRICTED_CHAR="-\b\v\f-\x7F-\x84\x86-\x9F";I.S=" 	\r\n";I.NAME_START_CHAR=":A-Z_a-z\xC0-\xD6\xD8-\xF6\xF8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\u{10000}-\u{EFFFF}";I.NAME_CHAR="-"+I.NAME_START_CHAR+".0-9\xB7\u0300-\u036F\u203F-\u2040";I.CHAR_RE=new RegExp("^["+I.CHAR+"]$","u");I.RESTRICTED_CHAR_RE=new RegExp("^["+I.RESTRICTED_CHAR+"]$","u");I.S_RE=new RegExp("^["+I.S+"]+$","u");I.NAME_START_CHAR_RE=new RegExp("^["+I.NAME_START_CHAR+"]$","u");I.NAME_CHAR_RE=new RegExp("^["+I.NAME_CHAR+"]$","u");I.NAME_RE=new RegExp("^["+I.NAME_START_CHAR+"]["+I.NAME_CHAR+"]*$","u");I.NMTOKEN_RE=new RegExp("^["+I.NAME_CHAR+"]+$","u");var pi=9,gi=10,vi=13,mi=32;I.S_LIST=[mi,gi,vi,pi];function bn(e){return e>=1&&e<=55295||e>=57344&&e<=65533||e>=65536&&e<=1114111}I.isChar=bn;function Nn(e){return e>=1&&e<=8||e===11||e===12||e>=14&&e<=31||e>=127&&e<=132||e>=134&&e<=159}I.isRestrictedChar=Nn;function kn(e){return e===9||e===10||e===13||e>31&&e<127||e===133||e>159&&e<=55295||e>=57344&&e<=65533||e>=65536&&e<=1114111}I.isCharAndNotRestricted=kn;function Mn(e){return e===mi||e===gi||e===vi||e===pi}I.isS=Mn;function xi(e){return e>=65&&e<=90||e>=97&&e<=122||e===58||e===95||e===8204||e===8205||e>=192&&e<=214||e>=216&&e<=246||e>=248&&e<=767||e>=880&&e<=893||e>=895&&e<=8191||e>=8304&&e<=8591||e>=11264&&e<=12271||e>=12289&&e<=55295||e>=63744&&e<=64975||e>=65008&&e<=65533||e>=65536&&e<=983039}I.isNameStartChar=xi;function Ln(e){return xi(e)||e>=48&&e<=57||e===45||e===46||e===183||e>=768&&e<=879||e>=8255&&e<=8256}I.isNameChar=Ln});var yi=Yt(pt=>{"use strict";V();Object.defineProperty(pt,"__esModule",{value:!0});pt.NC_NAME_START_CHAR="A-Z_a-z\xC0-\xD6\xD8-\xF6\xF8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\u{10000}-\u{EFFFF}";pt.NC_NAME_CHAR="-"+pt.NC_NAME_START_CHAR+".0-9\xB7\u0300-\u036F\u203F-\u2040";pt.NC_NAME_START_CHAR_RE=new RegExp("^["+pt.NC_NAME_START_CHAR+"]$","u");pt.NC_NAME_CHAR_RE=new RegExp("^["+pt.NC_NAME_CHAR+"]$","u");pt.NC_NAME_RE=new RegExp("^["+pt.NC_NAME_START_CHAR+"]["+pt.NC_NAME_CHAR+"]*$","u");function Ei(e){return e>=65&&e<=90||e===95||e>=97&&e<=122||e>=192&&e<=214||e>=216&&e<=246||e>=248&&e<=767||e>=880&&e<=893||e>=895&&e<=8191||e>=8204&&e<=8205||e>=8304&&e<=8591||e>=11264&&e<=12271||e>=12289&&e<=55295||e>=63744&&e<=64975||e>=65008&&e<=65533||e>=65536&&e<=983039}pt.isNCNameStartChar=Ei;function In(e){return Ei(e)||e===45||e===46||e>=48&&e<=57||e===183||e>=768&&e<=879||e>=8255&&e<=8256}pt.isNCNameChar=In});var Hi=Yt(Gt=>{"use strict";V();Object.defineProperty(Gt,"__esModule",{value:!0});Gt.SaxesParser=Gt.EVENTS=void 0;var Kt=di(),On=wi(),je=yi(),gt=Kt.isS,zn=Kt.isChar,ie=Kt.isNameStartChar,Ci=Kt.isNameChar,Oi=Kt.S_LIST,Pn=Kt.NAME_RE,Bn=On.isChar,Un=je.isNCNameStartChar,Hn=je.isNCNameChar,$n=je.NC_NAME_RE,pe="http://www.w3.org/XML/1998/namespace",Vt="http://www.w3.org/2000/xmlns/",qn={__proto__:null,xml:pe,xmlns:Vt},Wn={__proto__:null,amp:"&",gt:">",lt:"<",quot:'"',apos:"'"},j=-1,bt=-2,Ai=0,Xn=1,Me=2,jn=3,Wt=4,Vn=5,Gn=6,Kn=7,Le=8,Zn=9,Qn=10,Yn=11,Jn=12,ft=13,le=14,Ie=15,tr=16,Oe=17,er=18,ir=19,ze=20,nr=21,rr=22,sr=23,Si=24,Pe=25,ue=26,Di=27,ar=28,or=29,_i=30,hr=31,lr=32,Ot=33,ur=34,Be=35,ne=36,Ue=37,cr=38,Ti=39,Fi=40,fr=41,Ri=42,dr=43,pr=44,He=9,St=10,$e=13,bi=32,Ni=33,zi=34,re=38,Pi=39,ce=45,fe=47,gr=59,Lt=60,Xt=61,J=62,lt=63,Bi=91,jt=93,ki=133,Mi=8232,de=e=>e===zi||e===Pi,Ui=[zi,Pi],vr=[...Ui,Bi,J],mr=[...Ui,Lt,jt],xr=[Xt,lt,...Oi],wr=[...Oi,J,re,Lt];function We(e,t,i){switch(t){case"xml":i!==pe&&e.fail("xml prefix must be bound to ".concat(pe,"."));break;case"xmlns":i!==Vt&&e.fail("xmlns prefix must be bound to ".concat(Vt,"."));break;default:}switch(i){case Vt:e.fail(t===""?"the default namespace may not be set to ".concat(i,"."):'may not assign a prefix (even "xmlns") to the URI '.concat(Vt,"."));break;case pe:switch(t){case"xml":break;case"":e.fail("the default namespace may not be set to ".concat(i,"."));break;default:e.fail("may not assign the xml namespace to another prefix.")}break;default:}}function Er(e,t){for(let i of Object.keys(t))We(e,i,t[i])}var yr=e=>$n.test(e),Cr=e=>Pn.test(e),zt=0,Li=1,qe=2;Gt.EVENTS=["xmldecl","text","processinginstruction","doctype","comment","opentagstart","attribute","opentag","closetag","cdata","error","end","ready"];var Ii={xmldecl:"xmldeclHandler",text:"textHandler",processinginstruction:"piHandler",doctype:"doctypeHandler",comment:"commentHandler",opentagstart:"openTagStartHandler",attribute:"attributeHandler",opentag:"openTagHandler",closetag:"closeTagHandler",cdata:"cdataHandler",error:"errorHandler",end:"endHandler",ready:"readyHandler"},Xe=class{constructor(t){this.opt=t??{},this.fragmentOpt=!!this.opt.fragment;let i=this.xmlnsOpt=!!this.opt.xmlns;if(this.trackPosition=this.opt.position!==!1,this.fileName=this.opt.fileName,i){this.nameStartCheck=Un,this.nameCheck=Hn,this.isName=yr,this.processAttribs=this.processAttribsNS,this.pushAttrib=this.pushAttribNS,this.ns=Object.assign({__proto__:null},qn);let n=this.opt.additionalNamespaces;n!=null&&(Er(this,n),Object.assign(this.ns,n))}else this.nameStartCheck=ie,this.nameCheck=Ci,this.isName=Cr,this.processAttribs=this.processAttribsPlain,this.pushAttrib=this.pushAttribPlain;this.stateTable=[this.sBegin,this.sBeginWhitespace,this.sDoctype,this.sDoctypeQuote,this.sDTD,this.sDTDQuoted,this.sDTDOpenWaka,this.sDTDOpenWakaBang,this.sDTDComment,this.sDTDCommentEnding,this.sDTDCommentEnded,this.sDTDPI,this.sDTDPIEnding,this.sText,this.sEntity,this.sOpenWaka,this.sOpenWakaBang,this.sComment,this.sCommentEnding,this.sCommentEnded,this.sCData,this.sCDataEnding,this.sCDataEnding2,this.sPIFirstChar,this.sPIRest,this.sPIBody,this.sPIEnding,this.sXMLDeclNameStart,this.sXMLDeclName,this.sXMLDeclEq,this.sXMLDeclValueStart,this.sXMLDeclValue,this.sXMLDeclSeparator,this.sXMLDeclEnding,this.sOpenTag,this.sOpenTagSlash,this.sAttrib,this.sAttribName,this.sAttribNameSawWhite,this.sAttribValue,this.sAttribValueQuoted,this.sAttribValueClosed,this.sAttribValueUnquoted,this.sCloseTag,this.sCloseTagSawWhite],this._init()}get closed(){return this._closed}_init(){var t;this.openWakaBang="",this.text="",this.name="",this.piTarget="",this.entity="",this.q=null,this.tags=[],this.tag=null,this.topNS=null,this.chunk="",this.chunkPosition=0,this.i=0,this.prevI=0,this.carriedFromPrevious=void 0,this.forbiddenState=zt,this.attribList=[];let{fragmentOpt:i}=this;this.state=i?ft:Ai,this.reportedTextBeforeRoot=this.reportedTextAfterRoot=this.closedRoot=this.sawRoot=i,this.xmlDeclPossible=!i,this.xmlDeclExpects=["version"],this.entityReturnState=void 0;let{defaultXMLVersion:n}=this.opt;if(n===void 0){if(this.opt.forceXMLVersion===!0)throw new Error("forceXMLVersion set but defaultXMLVersion is not set");n="1.0"}this.setXMLVersion(n),this.positionAtNewLine=0,this.doctype=!1,this._closed=!1,this.xmlDecl={version:void 0,encoding:void 0,standalone:void 0},this.line=1,this.column=0,this.ENTITIES=Object.create(Wn),(t=this.readyHandler)===null||t===void 0||t.call(this)}get position(){return this.chunkPosition+this.i}get columnIndex(){return this.position-this.positionAtNewLine}on(t,i){this[Ii[t]]=i}off(t){this[Ii[t]]=void 0}makeError(t){var i;let n=(i=this.fileName)!==null&&i!==void 0?i:"";return this.trackPosition&&(n.length>0&&(n+=":"),n+="".concat(this.line,":").concat(this.column)),n.length>0&&(n+=": "),new Error(n+t)}fail(t){let i=this.makeError(t),n=this.errorHandler;if(n===void 0)throw i;return n(i),this}write(t){if(this.closed)return this.fail("cannot write after close; assign an onready handler.");let i=!1;t===null?(i=!0,t=""):typeof t=="object"&&(t=t.toString()),this.carriedFromPrevious!==void 0&&(t="".concat(this.carriedFromPrevious).concat(t),this.carriedFromPrevious=void 0);let n=t.length,r=t.charCodeAt(n-1);!i&&(r===$e||r>=55296&&r<=56319)&&(this.carriedFromPrevious=t[n-1],n--,t=t.slice(0,n));let{stateTable:l}=this;for(this.chunk=t,this.i=0;this.i<n;)l[this.state].call(this);return this.chunkPosition+=n,i?this.end():this}close(){return this.write(null)}getCode10(){let{chunk:t,i}=this;if(this.prevI=i,this.i=i+1,i>=t.length)return j;let n=t.charCodeAt(i);if(this.column++,n<55296){if(n>=bi||n===He)return n;switch(n){case St:return this.line++,this.column=0,this.positionAtNewLine=this.position,St;case $e:return t.charCodeAt(i+1)===St&&(this.i=i+2),this.line++,this.column=0,this.positionAtNewLine=this.position,bt;default:return this.fail("disallowed character."),n}}if(n>56319)return n>=57344&&n<=65533||this.fail("disallowed character."),n;let r=65536+(n-55296)*1024+(t.charCodeAt(i+1)-56320);return this.i=i+2,r>1114111&&this.fail("disallowed character."),r}getCode11(){let{chunk:t,i}=this;if(this.prevI=i,this.i=i+1,i>=t.length)return j;let n=t.charCodeAt(i);if(this.column++,n<55296){if(n>31&&n<127||n>159&&n!==Mi||n===He)return n;switch(n){case St:return this.line++,this.column=0,this.positionAtNewLine=this.position,St;case $e:{let l=t.charCodeAt(i+1);(l===St||l===ki)&&(this.i=i+2)}case ki:case Mi:return this.line++,this.column=0,this.positionAtNewLine=this.position,bt;default:return this.fail("disallowed character."),n}}if(n>56319)return n>=57344&&n<=65533||this.fail("disallowed character."),n;let r=65536+(n-55296)*1024+(t.charCodeAt(i+1)-56320);return this.i=i+2,r>1114111&&this.fail("disallowed character."),r}getCodeNorm(){let t=this.getCode();return t===bt?St:t}unget(){this.i=this.prevI,this.column--}captureTo(t){let{i}=this,{chunk:n}=this;for(;;){let r=this.getCode(),l=r===bt,o=l?St:r;if(o===j||t.includes(o))return this.text+=n.slice(i,this.prevI),o;l&&(this.text+="".concat(n.slice(i,this.prevI),"\n"),i=this.i)}}captureToChar(t){let{i}=this,{chunk:n}=this;for(;;){let r=this.getCode();switch(r){case bt:this.text+="".concat(n.slice(i,this.prevI),"\n"),i=this.i,r=St;break;case j:return this.text+=n.slice(i),!1;default:}if(r===t)return this.text+=n.slice(i,this.prevI),!0}}captureNameChars(){let{chunk:t,i}=this;for(;;){let n=this.getCode();if(n===j)return this.name+=t.slice(i),j;if(!Ci(n))return this.name+=t.slice(i,this.prevI),n===bt?St:n}}skipSpaces(){for(;;){let t=this.getCodeNorm();if(t===j||!gt(t))return t}}setXMLVersion(t){this.currentXMLVersion=t,t==="1.0"?(this.isChar=zn,this.getCode=this.getCode10):(this.isChar=Bn,this.getCode=this.getCode11)}sBegin(){this.chunk.charCodeAt(0)===65279&&(this.i++,this.column++),this.state=Xn}sBeginWhitespace(){let t=this.i,i=this.skipSpaces();switch(this.prevI!==t&&(this.xmlDeclPossible=!1),i){case Lt:if(this.state=Ie,this.text.length!==0)throw new Error("no-empty text at start");break;case j:break;default:this.unget(),this.state=ft,this.xmlDeclPossible=!1}}sDoctype(){var t;let i=this.captureTo(vr);switch(i){case J:{(t=this.doctypeHandler)===null||t===void 0||t.call(this,this.text),this.text="",this.state=ft,this.doctype=!0;break}case j:break;default:this.text+=String.fromCodePoint(i),i===Bi?this.state=Wt:de(i)&&(this.state=jn,this.q=i)}}sDoctypeQuote(){let t=this.q;this.captureToChar(t)&&(this.text+=String.fromCodePoint(t),this.q=null,this.state=Me)}sDTD(){let t=this.captureTo(mr);t!==j&&(this.text+=String.fromCodePoint(t),t===jt?this.state=Me:t===Lt?this.state=Gn:de(t)&&(this.state=Vn,this.q=t))}sDTDQuoted(){let t=this.q;this.captureToChar(t)&&(this.text+=String.fromCodePoint(t),this.state=Wt,this.q=null)}sDTDOpenWaka(){let t=this.getCodeNorm();switch(this.text+=String.fromCodePoint(t),t){case Ni:this.state=Kn,this.openWakaBang="";break;case lt:this.state=Yn;break;default:this.state=Wt}}sDTDOpenWakaBang(){let t=String.fromCodePoint(this.getCodeNorm()),i=this.openWakaBang+=t;this.text+=t,i!=="-"&&(this.state=i==="--"?Le:Wt,this.openWakaBang="")}sDTDComment(){this.captureToChar(ce)&&(this.text+="-",this.state=Zn)}sDTDCommentEnding(){let t=this.getCodeNorm();this.text+=String.fromCodePoint(t),this.state=t===ce?Qn:Le}sDTDCommentEnded(){let t=this.getCodeNorm();this.text+=String.fromCodePoint(t),t===J?this.state=Wt:(this.fail("malformed comment."),this.state=Le)}sDTDPI(){this.captureToChar(lt)&&(this.text+="?",this.state=Jn)}sDTDPIEnding(){let t=this.getCodeNorm();this.text+=String.fromCodePoint(t),t===J&&(this.state=Wt)}sText(){this.tags.length!==0?this.handleTextInRoot():this.handleTextOutsideRoot()}sEntity(){let{i:t}=this,{chunk:i}=this;t:for(;;)switch(this.getCode()){case bt:this.entity+="".concat(i.slice(t,this.prevI),"\n"),t=this.i;break;case gr:{let{entityReturnState:n}=this,r=this.entity+i.slice(t,this.prevI);this.state=n;let l;r===""?(this.fail("empty entity name."),l="&;"):(l=this.parseEntity(r),this.entity=""),(n!==ft||this.textHandler!==void 0)&&(this.text+=l);break t}case j:this.entity+=i.slice(t);break t;default:}}sOpenWaka(){let t=this.getCode();if(ie(t))this.state=ur,this.unget(),this.xmlDeclPossible=!1;else switch(t){case fe:this.state=dr,this.xmlDeclPossible=!1;break;case Ni:this.state=tr,this.openWakaBang="",this.xmlDeclPossible=!1;break;case lt:this.state=sr;break;default:this.fail("disallowed character in tag name"),this.state=ft,this.xmlDeclPossible=!1}}sOpenWakaBang(){switch(this.openWakaBang+=String.fromCodePoint(this.getCodeNorm()),this.openWakaBang){case"[CDATA[":!this.sawRoot&&!this.reportedTextBeforeRoot&&(this.fail("text data outside of root node."),this.reportedTextBeforeRoot=!0),this.closedRoot&&!this.reportedTextAfterRoot&&(this.fail("text data outside of root node."),this.reportedTextAfterRoot=!0),this.state=ze,this.openWakaBang="";break;case"--":this.state=Oe,this.openWakaBang="";break;case"DOCTYPE":this.state=Me,(this.doctype||this.sawRoot)&&this.fail("inappropriately located doctype declaration."),this.openWakaBang="";break;default:this.openWakaBang.length>=7&&this.fail("incorrect syntax.")}}sComment(){this.captureToChar(ce)&&(this.state=er)}sCommentEnding(){var t;let i=this.getCodeNorm();i===ce?(this.state=ir,(t=this.commentHandler)===null||t===void 0||t.call(this,this.text),this.text=""):(this.text+="-".concat(String.fromCodePoint(i)),this.state=Oe)}sCommentEnded(){let t=this.getCodeNorm();t!==J?(this.fail("malformed comment."),this.text+="--".concat(String.fromCodePoint(t)),this.state=Oe):this.state=ft}sCData(){this.captureToChar(jt)&&(this.state=nr)}sCDataEnding(){let t=this.getCodeNorm();t===jt?this.state=rr:(this.text+="]".concat(String.fromCodePoint(t)),this.state=ze)}sCDataEnding2(){var t;let i=this.getCodeNorm();switch(i){case J:{(t=this.cdataHandler)===null||t===void 0||t.call(this,this.text),this.text="",this.state=ft;break}case jt:this.text+="]";break;default:this.text+="]]".concat(String.fromCodePoint(i)),this.state=ze}}sPIFirstChar(){let t=this.getCodeNorm();this.nameStartCheck(t)?(this.piTarget+=String.fromCodePoint(t),this.state=Si):t===lt||gt(t)?(this.fail("processing instruction without a target."),this.state=t===lt?ue:Pe):(this.fail("disallowed character in processing instruction name."),this.piTarget+=String.fromCodePoint(t),this.state=Si)}sPIRest(){let{chunk:t,i}=this;for(;;){let n=this.getCodeNorm();if(n===j){this.piTarget+=t.slice(i);return}if(!this.nameCheck(n)){this.piTarget+=t.slice(i,this.prevI);let r=n===lt;r||gt(n)?this.piTarget==="xml"?(this.xmlDeclPossible||this.fail("an XML declaration must be at the start of the document."),this.state=r?Ot:Di):this.state=r?ue:Pe:(this.fail("disallowed character in processing instruction name."),this.piTarget+=String.fromCodePoint(n));break}}}sPIBody(){if(this.text.length===0){let t=this.getCodeNorm();t===lt?this.state=ue:gt(t)||(this.text=String.fromCodePoint(t))}else this.captureToChar(lt)&&(this.state=ue)}sPIEnding(){var t;let i=this.getCodeNorm();if(i===J){let{piTarget:n}=this;n.toLowerCase()==="xml"&&this.fail("the XML declaration must appear at the start of the document."),(t=this.piHandler)===null||t===void 0||t.call(this,{target:n,body:this.text}),this.piTarget=this.text="",this.state=ft}else i===lt?this.text+="?":(this.text+="?".concat(String.fromCodePoint(i)),this.state=Pe);this.xmlDeclPossible=!1}sXMLDeclNameStart(){let t=this.skipSpaces();if(t===lt){this.state=Ot;return}t!==j&&(this.state=ar,this.name=String.fromCodePoint(t))}sXMLDeclName(){let t=this.captureTo(xr);if(t===lt){this.state=Ot,this.name+=this.text,this.text="",this.fail("XML declaration is incomplete.");return}if(gt(t)||t===Xt){if(this.name+=this.text,this.text="",!this.xmlDeclExpects.includes(this.name))switch(this.name.length){case 0:this.fail("did not expect any more name/value pairs.");break;case 1:this.fail("expected the name ".concat(this.xmlDeclExpects[0],"."));break;default:this.fail("expected one of ".concat(this.xmlDeclExpects.join(", ")))}this.state=t===Xt?_i:or}}sXMLDeclEq(){let t=this.getCodeNorm();if(t===lt){this.state=Ot,this.fail("XML declaration is incomplete.");return}gt(t)||(t!==Xt&&this.fail("value required."),this.state=_i)}sXMLDeclValueStart(){let t=this.getCodeNorm();if(t===lt){this.state=Ot,this.fail("XML declaration is incomplete.");return}gt(t)||(de(t)?this.q=t:(this.fail("value must be quoted."),this.q=bi),this.state=hr)}sXMLDeclValue(){let t=this.captureTo([this.q,lt]);if(t===lt){this.state=Ot,this.text="",this.fail("XML declaration is incomplete.");return}if(t===j)return;let i=this.text;switch(this.text="",this.name){case"version":{this.xmlDeclExpects=["encoding","standalone"];let n=i;this.xmlDecl.version=n,/^1\.[0-9]+$/.test(n)?this.opt.forceXMLVersion||this.setXMLVersion(n):this.fail("version number must match /^1\\.[0-9]+$/.");break}case"encoding":/^[A-Za-z][A-Za-z0-9._-]*$/.test(i)||this.fail("encoding value must match /^[A-Za-z0-9][A-Za-z0-9._-]*$/."),this.xmlDeclExpects=["standalone"],this.xmlDecl.encoding=i;break;case"standalone":i!=="yes"&&i!=="no"&&this.fail('standalone value must match "yes" or "no".'),this.xmlDeclExpects=[],this.xmlDecl.standalone=i;break;default:}this.name="",this.state=lr}sXMLDeclSeparator(){let t=this.getCodeNorm();if(t===lt){this.state=Ot;return}gt(t)||(this.fail("whitespace required."),this.unget()),this.state=Di}sXMLDeclEnding(){var t;this.getCodeNorm()===J?(this.piTarget!=="xml"?this.fail("processing instructions are not allowed before root."):this.name!=="version"&&this.xmlDeclExpects.includes("version")&&this.fail("XML declaration must contain a version."),(t=this.xmldeclHandler)===null||t===void 0||t.call(this,this.xmlDecl),this.name="",this.piTarget=this.text="",this.state=ft):this.fail("The character ? is disallowed anywhere in XML declarations."),this.xmlDeclPossible=!1}sOpenTag(){var t;let i=this.captureNameChars();if(i===j)return;let n=this.tag={name:this.name,attributes:Object.create(null)};switch(this.name="",this.xmlnsOpt&&(this.topNS=n.ns=Object.create(null)),(t=this.openTagStartHandler)===null||t===void 0||t.call(this,n),this.sawRoot=!0,!this.fragmentOpt&&this.closedRoot&&this.fail("documents may contain only one root."),i){case J:this.openTag();break;case fe:this.state=Be;break;default:gt(i)||this.fail("disallowed character in tag name."),this.state=ne}}sOpenTagSlash(){this.getCode()===J?this.openSelfClosingTag():(this.fail("forward-slash in opening tag not followed by >."),this.state=ne)}sAttrib(){let t=this.skipSpaces();t!==j&&(ie(t)?(this.unget(),this.state=Ue):t===J?this.openTag():t===fe?this.state=Be:this.fail("disallowed character in attribute name."))}sAttribName(){let t=this.captureNameChars();t===Xt?this.state=Ti:gt(t)?this.state=cr:t===J?(this.fail("attribute without value."),this.pushAttrib(this.name,this.name),this.name=this.text="",this.openTag()):t!==j&&this.fail("disallowed character in attribute name.")}sAttribNameSawWhite(){let t=this.skipSpaces();switch(t){case j:return;case Xt:this.state=Ti;break;default:this.fail("attribute without value."),this.text="",this.name="",t===J?this.openTag():ie(t)?(this.unget(),this.state=Ue):(this.fail("disallowed character in attribute name."),this.state=ne)}}sAttribValue(){let t=this.getCodeNorm();de(t)?(this.q=t,this.state=Fi):gt(t)||(this.fail("unquoted attribute value."),this.state=Ri,this.unget())}sAttribValueQuoted(){let{q:t,chunk:i}=this,{i:n}=this;for(;;)switch(this.getCode()){case t:this.pushAttrib(this.name,this.text+i.slice(n,this.prevI)),this.name=this.text="",this.q=null,this.state=fr;return;case re:this.text+=i.slice(n,this.prevI),this.state=le,this.entityReturnState=Fi;return;case St:case bt:case He:this.text+="".concat(i.slice(n,this.prevI)," "),n=this.i;break;case Lt:this.text+=i.slice(n,this.prevI),this.fail("disallowed character.");return;case j:this.text+=i.slice(n);return;default:}}sAttribValueClosed(){let t=this.getCodeNorm();gt(t)?this.state=ne:t===J?this.openTag():t===fe?this.state=Be:ie(t)?(this.fail("no whitespace between attributes."),this.unget(),this.state=Ue):this.fail("disallowed character in attribute name.")}sAttribValueUnquoted(){let t=this.captureTo(wr);switch(t){case re:this.state=le,this.entityReturnState=Ri;break;case Lt:this.fail("disallowed character.");break;case j:break;default:this.text.includes("]]>")&&this.fail('the string "]]>" is disallowed in char data.'),this.pushAttrib(this.name,this.text),this.name=this.text="",t===J?this.openTag():this.state=ne}}sCloseTag(){let t=this.captureNameChars();t===J?this.closeTag():gt(t)?this.state=pr:t!==j&&this.fail("disallowed character in closing tag.")}sCloseTagSawWhite(){switch(this.skipSpaces()){case J:this.closeTag();break;case j:break;default:this.fail("disallowed character in closing tag.")}}handleTextInRoot(){let{i:t,forbiddenState:i}=this,{chunk:n,textHandler:r}=this;t:for(;;)switch(this.getCode()){case Lt:{if(this.state=Ie,r!==void 0){let{text:l}=this,o=n.slice(t,this.prevI);l.length!==0?(r(l+o),this.text=""):o.length!==0&&r(o)}i=zt;break t}case re:this.state=le,this.entityReturnState=ft,r!==void 0&&(this.text+=n.slice(t,this.prevI)),i=zt;break t;case jt:switch(i){case zt:i=Li;break;case Li:i=qe;break;case qe:break;default:throw new Error("impossible state")}break;case J:i===qe&&this.fail('the string "]]>" is disallowed in char data.'),i=zt;break;case bt:r!==void 0&&(this.text+="".concat(n.slice(t,this.prevI),"\n")),t=this.i,i=zt;break;case j:r!==void 0&&(this.text+=n.slice(t));break t;default:i=zt}this.forbiddenState=i}handleTextOutsideRoot(){let{i:t}=this,{chunk:i,textHandler:n}=this,r=!1;t:for(;;){let l=this.getCode();switch(l){case Lt:{if(this.state=Ie,n!==void 0){let{text:o}=this,u=i.slice(t,this.prevI);o.length!==0?(n(o+u),this.text=""):u.length!==0&&n(u)}break t}case re:this.state=le,this.entityReturnState=ft,n!==void 0&&(this.text+=i.slice(t,this.prevI)),r=!0;break t;case bt:n!==void 0&&(this.text+="".concat(i.slice(t,this.prevI),"\n")),t=this.i;break;case j:n!==void 0&&(this.text+=i.slice(t));break t;default:gt(l)||(r=!0)}}r&&(!this.sawRoot&&!this.reportedTextBeforeRoot&&(this.fail("text data outside of root node."),this.reportedTextBeforeRoot=!0),this.closedRoot&&!this.reportedTextAfterRoot&&(this.fail("text data outside of root node."),this.reportedTextAfterRoot=!0))}pushAttribNS(t,i){var n;let{prefix:r,local:l}=this.qname(t),o={name:t,prefix:r,local:l,value:i};if(this.attribList.push(o),(n=this.attributeHandler)===null||n===void 0||n.call(this,o),r==="xmlns"){let u=i.trim();this.currentXMLVersion==="1.0"&&u===""&&this.fail("invalid attempt to undefine prefix in XML 1.0"),this.topNS[l]=u,We(this,l,u)}else if(t==="xmlns"){let u=i.trim();this.topNS[""]=u,We(this,"",u)}}pushAttribPlain(t,i){var n;let r={name:t,value:i};this.attribList.push(r),(n=this.attributeHandler)===null||n===void 0||n.call(this,r)}end(){var t,i;this.sawRoot||this.fail("document must contain a root element.");let{tags:n}=this;for(;n.length>0;){let l=n.pop();this.fail("unclosed tag: ".concat(l.name))}this.state!==Ai&&this.state!==ft&&this.fail("unexpected end.");let{text:r}=this;return r.length!==0&&((t=this.textHandler)===null||t===void 0||t.call(this,r),this.text=""),this._closed=!0,(i=this.endHandler)===null||i===void 0||i.call(this),this._init(),this}resolve(t){var i,n;let r=this.topNS[t];if(r!==void 0)return r;let{tags:l}=this;for(let o=l.length-1;o>=0;o--)if(r=l[o].ns[t],r!==void 0)return r;return r=this.ns[t],r!==void 0?r:(n=(i=this.opt).resolvePrefix)===null||n===void 0?void 0:n.call(i,t)}qname(t){let i=t.indexOf(":");if(i===-1)return{prefix:"",local:t};let n=t.slice(i+1),r=t.slice(0,i);return(r===""||n===""||n.includes(":"))&&this.fail("malformed name: ".concat(t,".")),{prefix:r,local:n}}processAttribsNS(){var t;let{attribList:i}=this,n=this.tag;{let{prefix:o,local:u}=this.qname(n.name);n.prefix=o,n.local=u;let c=n.uri=(t=this.resolve(o))!==null&&t!==void 0?t:"";o!==""&&(o==="xmlns"&&this.fail('tags may not have "xmlns" as prefix.'),c===""&&(this.fail("unbound namespace prefix: ".concat(JSON.stringify(o),".")),n.uri=o))}if(i.length===0)return;let{attributes:r}=n,l=new Set;for(let o of i){let{name:u,prefix:c,local:v}=o,E,f;c===""?(E=u==="xmlns"?Vt:"",f=u):(E=this.resolve(c),E===void 0&&(this.fail("unbound namespace prefix: ".concat(JSON.stringify(c),".")),E=c),f="{".concat(E,"}").concat(v)),l.has(f)&&this.fail("duplicate attribute: ".concat(f,".")),l.add(f),o.uri=E,r[u]=o}this.attribList=[]}processAttribsPlain(){let{attribList:t}=this,i=this.tag.attributes;for(let{name:n,value:r}of t)i[n]!==void 0&&this.fail("duplicate attribute: ".concat(n,".")),i[n]=r;this.attribList=[]}openTag(){var t;this.processAttribs();let{tags:i}=this,n=this.tag;n.isSelfClosing=!1,(t=this.openTagHandler)===null||t===void 0||t.call(this,n),i.push(n),this.state=ft,this.name=""}openSelfClosingTag(){var t,i,n;this.processAttribs();let{tags:r}=this,l=this.tag;l.isSelfClosing=!0,(t=this.openTagHandler)===null||t===void 0||t.call(this,l),(i=this.closeTagHandler)===null||i===void 0||i.call(this,l),(this.tag=(n=r[r.length-1])!==null&&n!==void 0?n:null)===null&&(this.closedRoot=!0),this.state=ft,this.name=""}closeTag(){let{tags:t,name:i}=this;if(this.state=ft,this.name="",i===""){this.fail("weird empty close tag."),this.text+="</>";return}let n=this.closeTagHandler,r=t.length;for(;r-- >0;){let l=this.tag=t.pop();if(this.topNS=l.ns,n?.(l),l.name===i)break;this.fail("unexpected close tag.")}r===0?this.closedRoot=!0:r<0&&(this.fail("unmatched closing tag: ".concat(i,".")),this.text+="</".concat(i,">"))}parseEntity(t){if(t[0]!=="#"){let n=this.ENTITIES[t];return n!==void 0?n:(this.fail(this.isName(t)?"undefined entity.":"disallowed character in entity name."),"&".concat(t,";"))}let i=NaN;return t[1]==="x"&&/^#x[0-9a-f]+$/i.test(t)?i=parseInt(t.slice(2),16):/^#[0-9]+$/.test(t)&&(i=parseInt(t.slice(1),10)),this.isChar(i)?String.fromCodePoint(i):(this.fail("malformed character entity."),"&".concat(t,";"))}};Gt.SaxesParser=Xe});V();V();V();var ji=ei(ii(),1);V();V();var mt=Uint8Array,qt=Uint16Array,ln=Int32Array,ri=new mt([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0,0,0,0]),si=new mt([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,0,0]),un=new mt([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]),ai=function(e,t){for(var i=new qt(31),n=0;n<31;++n)i[n]=t+=1<<e[n-1];for(var r=new ln(i[30]),n=1;n<30;++n)for(var l=i[n];l<i[n+1];++l)r[l]=l-i[n]<<5|n;return{b:i,r}},oi=ai(ri,2),hi=oi.b,cn=oi.r;hi[28]=258,cn[258]=28;var li=ai(si,0),fn=li.b,Mr=li.r,_e=new qt(32768);for(L=0;L<32768;++L)kt=(L&43690)>>1|(L&21845)<<1,kt=(kt&52428)>>2|(kt&13107)<<2,kt=(kt&61680)>>4|(kt&3855)<<4,_e[L]=((kt&65280)>>8|(kt&255)<<8)>>1;var kt,L,Jt=(function(e,t,i){for(var n=e.length,r=0,l=new qt(t);r<n;++r)e[r]&&++l[e[r]-1];var o=new qt(t);for(r=1;r<t;++r)o[r]=o[r-1]+l[r-1]<<1;var u;if(i){u=new qt(1<<t);var c=15-t;for(r=0;r<n;++r)if(e[r])for(var v=r<<4|e[r],E=t-e[r],f=o[e[r]-1]++<<E,m=f|(1<<E)-1;f<=m;++f)u[_e[f]>>c]=v}else for(u=new qt(n),r=0;r<n;++r)e[r]&&(u[r]=_e[o[e[r]-1]++]>>15-e[r]);return u}),ee=new mt(288);for(L=0;L<144;++L)ee[L]=8;var L;for(L=144;L<256;++L)ee[L]=9;var L;for(L=256;L<280;++L)ee[L]=7;var L;for(L=280;L<288;++L)ee[L]=8;var L,ui=new mt(32);for(L=0;L<32;++L)ui[L]=5;var L;var dn=Jt(ee,9,1);var pn=Jt(ui,5,1),Se=function(e){for(var t=e[0],i=1;i<e.length;++i)e[i]>t&&(t=e[i]);return t},At=function(e,t,i){var n=t/8|0;return(e[n]|e[n+1]<<8)>>(t&7)&i},De=function(e,t){var i=t/8|0;return(e[i]|e[i+1]<<8|e[i+2]<<16)>>(t&7)},gn=function(e){return(e+7)/8|0},Fe=function(e,t,i){return(t==null||t<0)&&(t=0),(i==null||i>e.length)&&(i=e.length),new mt(e.subarray(t,i))};var vn=["unexpected EOF","invalid block type","invalid length/literal","invalid distance","stream finished","no stream handler",,"no callback","invalid UTF-8 data","invalid extra field","date not in range 1980-2099","filename too long","stream finishing","invalid zip data","comment too long"],vt=function(e,t,i){var n=new Error(t||vn[e]);if(n.code=e,Error.captureStackTrace&&Error.captureStackTrace(n,vt),!i)throw n;return n},mn=function(e,t,i,n){var r=e.length,l=n?n.length:0,o=r*8,u=!i,c=t.i,v=u||c!=2,E=t.f||0,f=t.p||0,m=t.b||0,K=t.l,U=t.d,et=t.m,at=t.n;if(!r||E&&!K)return u?new mt(0):i.subarray(0,t.b||0);u&&(i=new mt(r*3));var wt=function(Y){var $=i.length;if(Y>$){var b=new mt(Math.max($*2,Y));b.set(i),i=b}};do{if(!K){E=At(e,f,1);var A=At(e,f+1,3);if(f+=3,A)if(A==1)K=dn,U=pn,et=9,at=5;else if(A==2){var a=At(e,f,31)+257,s=At(e,f+10,15)+4,h=a+At(e,f+5,31)+1;f+=14;for(var p=new mt(h),d=new mt(19),y=0;y<s;++y)d[un[y]]=At(e,f+y*3,7);f+=s*3;for(var it=Se(d),Et=(1<<it)-1,yt=Jt(d,it,1),y=0;y<h;){var P=yt[At(e,f,Et)];f+=P&15;var N=P>>4;if(N<16)p[y++]=N;else{var Z=0,x=0;for(N==16?(x=3+At(e,f,3),f+=2,Z=p[y-1]):N==17?(x=3+At(e,f,7),f+=3):N==18&&(x=11+At(e,f,127),f+=7);x--;)p[y++]=Z}}var nt=p.subarray(0,a),w=p.subarray(a);et=Se(nt),at=Se(w),K=Jt(nt,et,1),U=Jt(w,at,1)}else vt(1);else{var N=gn(f)+4,O=e[N-4]|e[N-3]<<8,z=N+O;if(z>r){c&&vt(0);break}v&&wt(m+O),i.set(e.subarray(N,Math.min(z,N+i.length-m)),m),t.b=m+=O,t.p=f=z*8,t.f=E;continue}if(f>o){c&&vt(0);break}}v&&wt(m+131072);for(var F=(1<<et)-1,g=(1<<at)-1,Q=f;;Q=f){var Z=K[De(e,f)&F],k=Z>>4;if(f+=Z&15,f>o){c&&vt(0);break}if(Z||vt(2),k<256)i[m++]=k;else if(k==256){Q=f,K=null;break}else{var W=k-254;if(k>264){var y=k-257,ot=ri[y];W=At(e,f,(1<<ot)-1)+hi[y],f+=ot}var R=U[De(e,f)&g],D=R>>4;R||vt(3),f+=R&15;var w=fn[D];if(D>3){var ot=si[D];w+=De(e,f)&(1<<ot)-1,f+=ot}if(f>o){c&&vt(0);break}v&&wt(m+131072);var H=m+W;if(m<w){var S=l-w,B=Math.min(w,H);for(S+m<0&&vt(3);m<B;++m)i[m]=n[S+m]}for(;m<H;++m)i[m]=i[m-w]}}t.l=K,t.p=Q,t.b=m,t.f=E,K&&(E=1,t.m=et,t.d=U,t.n=at)}while(!E&&(v||m<i.length));return m!=i.length&&u?Fe(i,0,m):i.subarray(0,m)};var xn=new mt(0);var Rt=function(e,t){return e[t]|e[t+1]<<8},Ct=function(e,t){return(e[t]|e[t+1]<<8|e[t+2]<<16|e[t+3]<<24)>>>0},te=function(e,t){return Ct(e,t)+Ct(e,t+4)*4294967296};function wn(e,t){return mn(e,{i:2},t&&t.out,t&&t.dictionary)}var Te=typeof TextDecoder<"u"&&new TextDecoder,En=0;try{Te.decode(xn,{stream:!0}),En=1}catch{}var yn=function(e){for(var t="",i=0;;){var n=e[i++],r=(n>127)+(n>223)+(n>239);if(i+r>e.length)return{s:t,r:Fe(e,i-1)};r?r==3?(n=((n&15)<<18|(e[i++]&63)<<12|(e[i++]&63)<<6|e[i++]&63)-65536,t+=String.fromCharCode(55296|n>>10,56320|n&1023)):r&1?t+=String.fromCharCode((n&31)<<6|e[i++]&63):t+=String.fromCharCode((n&15)<<12|(e[i++]&63)<<6|e[i++]&63):t+=String.fromCharCode(n)}};function ni(e,t){if(t){for(var i="",n=0;n<e.length;n+=16384)i+=String.fromCharCode.apply(null,e.subarray(n,n+16384));return i}else{if(Te)return Te.decode(e);var r=yn(e),l=r.s,i=r.r;return i.length&&vt(8),l}}var Cn=function(e,t){return t+30+Rt(e,t+26)+Rt(e,t+28)},An=function(e,t,i){return t?ni(e):i?i(e):ni(e,!0)},Sn=function(e){return new Date((e>>25)+1980,(e>>21&15)-1,e>>16&31,e>>11&31,e>>5&63,(e&31)<<1)},Dn=function(e,t,i){var n=Rt(e,t+28),r=Rt(e,t+30),l=An(e.subarray(t+46,t+46+n),Rt(e,t+8)&2048,i),o=t+46+n,u=_n(e,o,r,Ct(e,t+20),Ct(e,t+24),Ct(e,t+42)),c=u[0],v=u[1],E=u[2];return[Rt(e,t+10),Sn(Ct(e,t+12)),c,v,l,o+r+Rt(e,t+32),Ct(e,t+38),E]},_n=function(e,t,i,n,r,l){var o=n==4294967295,u=r==4294967295,c=l==4294967295,v=t+i,E=o+u+c;if(E){for(;t+4<v;t+=4+Rt(e,t+2))if(Rt(e,t)==1)return[o?te(e,t+4+8*u):n,u?te(e,t+4):r,c?te(e,t+4+8*(u+o)):l,1]}return[n,r,l,0]};function ci(e,t){for(var i=Object.create(null),n=e.length,r=n-22;Ct(e,r)!=101010256;--r)(r<0||n-r>65558)&&vt(13);var l=Rt(e,r+8),o=Ct(e,r+16);if(Ct(e,r-20)==117853008){var u=te(e,r-12);Ct(e,u)==101075792&&(l=Ct(e,u+32),o=te(e,u+48))}if(!l)return i;for(var c=t&&t.filter,v=t&&t.filenameDecoder,E=0;E<l;++E){var f=Dn(e,o,v),m=f[0],K=f[1],U=f[2],et=f[3],at=f[4],wt=f[5],A=f[6],N=f[7],O=Cn(e,N);o=wt,(o>n||O+U>n||m==8&&et>U*1032)&&vt(13),(!c||c({name:at,compression:m,mtime:K,attrs:A,size:U,originalSize:et}))&&(m?m==8?i[at]=wn(e.subarray(O,O+U),{out:new mt(et)}):vt(14,"unknown compression type "+m):i[at]=Fe(e,O,O+U))}return i}var $i=ei(Hi(),1),tt=()=>{throw new Error("Invalid or unsupported XLSX")};function ge(e,t,i,n){e||tt();let r=new $i.SaxesParser,l=0,o=u=>u.split(":").pop()??"";r.on("doctype",tt),r.on("opentag",u=>{++l>64&&tt(),t(o(u.name),u.attributes)}),r.on("closetag",u=>{l--,i?.(o(u.name))}),n&&(r.on("text",n),r.on("cdata",n)),r.write(new TextDecoder("utf-8",{fatal:!0}).decode(e)).close()}function qi(e){try{return Ar(e)}catch{return tt()}}function Ar(e){let t=new Set,i=0,n=ci(e,{filter:A=>(i+=Math.max(A.originalSize,A.size),(i>24*1024*1024||t.size>=256||t.has(A.name)||A.name.includes("vbaProject"))&&tt(),t.add(A.name),/^xl\/(workbook\.xml|_rels\/workbook\.xml\.rels|sharedStrings\.xml|worksheets\/sheet\d+\.xml)$/.test(A.name))}),r=Object.keys(n).filter(A=>A.startsWith("xl/worksheets/"));r.length!==1&&tt();let l="",o=!1;ge(n["xl/workbook.xml"],(A,N)=>{A==="sheet"&&((l||N.state&&N.state!=="visible"||!N["r:id"])&&tt(),l=N["r:id"])}),ge(n["xl/_rels/workbook.xml.rels"],(A,N)=>{A==="Relationship"&&l&&N.Id===l&&((o||N.TargetMode==="External"||![r[0].slice(3),"/".concat(r[0])].includes(N.Target))&&tt(),o=!0)}),o||tt();let u=[],c="",v=!1;function E(A){v&&(c+=A,c.length>512&&tt())}n["xl/sharedStrings.xml"]&&ge(n["xl/sharedStrings.xml"],A=>{A==="si"&&(c=""),A==="t"&&(v=!0)},A=>{A==="t"&&(v=!1),A==="si"&&(u.length>=15e4&&tt(),u.push(c))},E);let f=0,m=-1,K="",U=!1,et=!1,at=[],wt=[];return ge(n[r[0]],(A,N)=>{if((A==="f"||A==="mergeCell")&&tt(),A==="row"){let O=Number(N.r);(et||!Number.isInteger(O)||O<=f||O>1048576||N.hidden==="1"||N.hidden==="true")&&tt(),f=O,at=[],et=!0}if(A==="c"){let O=/^([A-Z]{1,2})(\d+)$/.exec(N.r);if(!O||!et||U||Number(O[2])!==f)return tt();m=0;for(let z of O[1])m=m*26+z.charCodeAt(0)-64;m--,(m>=64||at[m]!==void 0)&&tt(),U=!0,K=N.t??"n",c="",["s","inlineStr","str","n"].includes(K)||tt()}U&&(A==="v"||A==="t")&&(v=!0)},A=>{(A==="v"||A==="t")&&(v=!1),A==="c"&&(U||tt(),K==="s"&&((!/^\d+$/.test(c)||u[Number(c)]===void 0)&&tt(),c=u[Number(c)]),at[m]=c,U=!1),A==="row"&&(et=!1,at.some(N=>N.trim())&&wt.push({line:f,cells:at}),wt.length>10001&&tt())},E),wt}var Sr=5*1024*1024,Wi={sku:["sku","\u0430\u0440\u0442\u0438\u043A\u0443\u043B","\u043A\u043E\u0434","\u043A\u043E\u0434 \u0442\u043E\u0432\u0430\u0440\u0430"],name:["name","product","\u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435","\u0442\u043E\u0432\u0430\u0440","\u043D\u0430\u0438\u043C\u0435\u043D\u043E\u0432\u0430\u043D\u0438\u0435"],unit:["unit","\u0435\u0434\u0438\u043D\u0438\u0446\u0430","\u0435\u0434. \u0438\u0437\u043C.","\u0435\u0434","\u0435\u0434.","\u0435\u0434\u0438\u043D\u0438\u0446\u0430 \u0438\u0437\u043C\u0435\u0440\u0435\u043D\u0438\u044F"],price:["price","\u0446\u0435\u043D\u0430","\u0446\u0435\u043D\u0430, \u0440\u0443\u0431."],source:["source","\u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A","\u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A \u0446\u0435\u043D\u044B"]};function Dr(e){if(!/^(?:\d{1,12}|\d{1,3}(?:[ \u00a0\u202f]\d{3}){1,3})(?:[.,]\d{1,2})?$/.test(e))return null;let[t,i=""]=e.replace(/\s/g,"").split(/[.,]/),n=Number(t)*100+Number(i.padEnd(2,"0"));return n>0?n:null}function _r(e){if(e[0]===255&&e[1]===254)return new TextDecoder("utf-16le",{fatal:!0}).decode(e);if(e[0]===254&&e[1]===255)return new TextDecoder("utf-16be",{fatal:!0}).decode(e);try{return new TextDecoder("utf-8",{fatal:!0}).decode(e)}catch{return new TextDecoder("windows-1251").decode(e)}}function Xi(e){if(e.includes("\0"))throw new Error("Unsupported file");let t=e.replace(/^\uFEFF/,"").replace(/\r\n?/g,"\n"),i=t.match(/[^\s][^\n]*/)?.[0]??"";if(i.length>66e3)throw new Error("Header limit");let n=new Map([[";",0],["	",0],[",",0]]),r=!1;for(let v of i)v==='"'&&(r=!r),!r&&n.has(v)&&n.set(v,(n.get(v)??0)+1);let l=[...n].sort((v,E)=>E[1]-v[1])[0][0],o=[],u=0,c=1;return ji.default.parse(t,{delimiter:l,newline:"\n",fastMode:!1,step({data:v,errors:E,meta:f}){if(E.length)throw new Error("Invalid CSV at line ".concat(c));if(v.length>64||v.some(m=>m.length>512))throw new Error("Cell or column limit");if(v.some(m=>m.trim())&&o.push({cells:v,line:c}),o.length>10001)throw new Error("Row limit");for(;u<f.cursor;u++)t[u]==="\n"&&c++}}),o}function Vi(e){if((typeof e=="string"?new TextEncoder().encode(e).length:e.length)>Sr)throw new Error("File size limit");let i=typeof e=="string"?Xi(e):e[0]===80&&e[1]===75&&e[2]===3&&e[3]===4?qi(e):Xi(_r(e));if(i.length<2)throw new Error("Missing header or data");let n=new Map,r=i[0].cells;r.forEach((l,o)=>{let u=Object.keys(Wi).find(c=>Wi[c].includes(l.trim().toLowerCase()));if(u){if(n.has(u))throw new Error("Ambiguous column: ".concat(u));n.set(u,o)}});for(let l of["sku","name","unit","price"])if(!n.has(l))throw new Error("Missing column: ".concat(l));return i.slice(1).map(({cells:l,line:o})=>{let u=K=>(l[n.get(K)??-1]??"").trim(),c=u("sku"),v=u("name"),E=u("unit"),f=Dr(u("price")),m=!c||!v||!E||f===null||l.length>r.length;return{line:o,sku:c,name:v,unit:E,price:f,source:u("source"),invalid:m}})}var Ki=["REVIEW","UPDATE","NEW","UNCHANGED","ERROR"],se=e=>e.normalize("NFC").replace(/\s+/gu," ").toLowerCase();function Tr(e,t,i){return e.invalid?["ERROR","invalid"]:i?["REVIEW","duplicate"]:t?se(e.unit)!==se(t.unit)?["REVIEW","unit"]:se(e.name)!==se(t.name)?["REVIEW","name"]:e.price===t.price?["UNCHANGED","same"]:["import","\u0438\u043C\u043F\u043E\u0440\u0442"].includes(se(t.source))?["UPDATE","price"]:["REVIEW","protected"]:["NEW","new"]}function ae(e,t){let i=new Map;for(let c of Gi("Catalog",e)){if(c.invalid||i.has(c.sku))throw new Error("Catalog: invalid row or duplicate SKU at line ".concat(c.line));i.set(c.sku,c)}let n=Gi("Supplier",t),r=new Set,l=new Set;for(let c of n)r.has(c.sku)&&l.add(c.sku),r.add(c.sku);let o={NEW:0,UPDATE:0,UNCHANGED:0,ERROR:0,REVIEW:0},u=n.map(c=>{let v=i.get(c.sku),[E,f]=Tr(c,v,l.has(c.sku));return o[E]++,{sku:c.sku,name:c.name,unit:c.unit,line:c.line,previous:v?.price??null,proposed:c.price,catalogLine:v?.line??null,oldName:v?.name??null,oldUnit:v?.unit??null,status:E,reason:f}});return{version:1,counts:o,rows:u}}function Gi(e,t){try{return Vi(t)}catch(i){throw new Error("".concat(e,": ").concat(i instanceof Error?i.message:"Invalid input"))}}V();var Pt={offline:"\u041B\u043E\u043A\u0430\u043B\u044C\u043D\u044B\u0439 \u0440\u0435\u0436\u0438\u043C",help:"\u041A\u0430\u043A \u044D\u0442\u043E \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442",title:"\u0421\u0432\u0435\u0440\u043A\u0430 \u043F\u0440\u0430\u0439\u0441\u043E\u0432",sample:"\u041E\u0442\u043A\u0440\u044B\u0442 \u043F\u0440\u0438\u043C\u0435\u0440. \u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0441\u0432\u043E\u0438 \u0444\u0430\u0439\u043B\u044B \u0434\u043B\u044F \u0441\u0440\u0430\u0432\u043D\u0435\u043D\u0438\u044F.",own:"\u0421\u0440\u0430\u0432\u043D\u0435\u043D\u0438\u0435 \u043F\u043E \u0430\u0440\u0442\u0438\u043A\u0443\u043B\u0443. \u0418\u0441\u0445\u043E\u0434\u043D\u044B\u0435 \u0444\u0430\u0439\u043B\u044B \u043E\u0441\u0442\u0430\u043D\u0443\u0442\u0441\u044F \u0431\u0435\u0437 \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0439.",reset:"\u041A \u043F\u0440\u0438\u043C\u0435\u0440\u0443",export:"\u0421\u043A\u0430\u0447\u0430\u0442\u044C \u043E\u0442\u0447\u0451\u0442",catalog:"\u0422\u0435\u043A\u0443\u0449\u0438\u0439 \u043A\u0430\u0442\u0430\u043B\u043E\u0433",supplier:"\u041F\u0440\u0430\u0439\u0441 \u043F\u043E\u0441\u0442\u0430\u0432\u0449\u0438\u043A\u0430",results:"\u0420\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u044B",query:"\u041F\u043E\u0438\u0441\u043A \u043F\u043E \u0442\u043E\u0432\u0430\u0440\u0443 \u0438\u043B\u0438 \u0430\u0440\u0442\u0438\u043A\u0443\u043B\u0443",product:"\u0422\u043E\u0432\u0430\u0440",old:"\u0412 \u043A\u0430\u0442\u0430\u043B\u043E\u0433\u0435",newPrice:"\u0412 \u043F\u0440\u0430\u0439\u0441\u0435",diff:"\u0420\u0430\u0437\u043D\u0438\u0446\u0430",result:"\u0420\u0435\u0448\u0435\u043D\u0438\u0435",local:"\u0412\u0430\u0448\u0438 \u0444\u0430\u0439\u043B\u044B \u043E\u0441\u0442\u0430\u044E\u0442\u0441\u044F \u043D\u0430 \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0435",ALL:"\u0412\u0441\u0435",UPDATE:"\u041E\u0431\u043D\u043E\u0432\u0438\u0442\u044C",REVIEW:"\u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C",UNCHANGED:"\u0411\u0435\u0437 \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0439",NEW:"\u041D\u043E\u0432\u044B\u0435",ERROR:"\u041E\u0448\u0438\u0431\u043A\u0438",protected:"\u0420\u0443\u0447\u043D\u0430\u044F \u0438\u043B\u0438 \u0437\u0430\u0449\u0438\u0449\u0451\u043D\u043D\u0430\u044F \u0446\u0435\u043D\u0430",price:"\u0426\u0435\u043D\u0430 \u0438\u0437\u043C\u0435\u043D\u0438\u043B\u0430\u0441\u044C",duplicate:"\u0414\u0443\u0431\u043B\u044C \u0430\u0440\u0442\u0438\u043A\u0443\u043B\u0430",same:"\u0426\u0435\u043D\u044B \u0441\u043E\u0432\u043F\u0430\u0434\u0430\u044E\u0442",unit:"\u0414\u0440\u0443\u0433\u0430\u044F \u0435\u0434\u0438\u043D\u0438\u0446\u0430",name:"\u041D\u0430\u0437\u0432\u0430\u043D\u0438\u0435 \u043E\u0442\u043B\u0438\u0447\u0430\u0435\u0442\u0441\u044F",invalid:"\u041E\u0448\u0438\u0431\u043A\u0430 \u0432 \u0441\u0442\u0440\u043E\u043A\u0435",new:"\u041D\u043E\u0432\u044B\u0439 \u0442\u043E\u0432\u0430\u0440",why:{protected:"\u0426\u0435\u043D\u0430 \u0432 \u043A\u0430\u0442\u0430\u043B\u043E\u0433\u0435 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u0430 \u0432\u0440\u0443\u0447\u043D\u0443\u044E \u0438\u043B\u0438 \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A \u043D\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u0435\u043D. \u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u0435 \u0435\u0451 \u0434\u043E \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0438\u044F.",price:"\u0426\u0435\u043D\u0430 \u0438\u0437 \u043F\u0440\u0435\u0434\u044B\u0434\u0443\u0449\u0435\u0433\u043E \u0438\u043C\u043F\u043E\u0440\u0442\u0430 \u043E\u0442\u043B\u0438\u0447\u0430\u0435\u0442\u0441\u044F. \u0410\u0440\u0442\u0438\u043A\u0443\u043B, \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435 \u0438 \u0435\u0434\u0438\u043D\u0438\u0446\u0430 \u0441\u043E\u0432\u043F\u0430\u043B\u0438.",duplicate:"\u0412 \u043F\u0440\u0430\u0439\u0441\u0435 \u043D\u0435\u0441\u043A\u043E\u043B\u044C\u043A\u043E \u0441\u0442\u0440\u043E\u043A \u0441 \u043E\u0434\u043D\u0438\u043C \u0430\u0440\u0442\u0438\u043A\u0443\u043B\u043E\u043C. \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u043A\u0430\u0436\u0434\u0443\u044E \u0438 \u043E\u0441\u0442\u0430\u0432\u044C\u0442\u0435 \u043E\u0434\u043D\u0443 \u0432\u0435\u0440\u043D\u0443\u044E \u0446\u0435\u043D\u0443.",same:"\u0422\u0435\u043A\u0443\u0449\u0430\u044F \u0446\u0435\u043D\u0430 \u0441\u043E\u0432\u043F\u0430\u0434\u0430\u0435\u0442 \u0441 \u043D\u043E\u0432\u043E\u0439. \u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u044F \u043D\u0435 \u043D\u0443\u0436\u043D\u044B.",unit:"\u0415\u0434\u0438\u043D\u0438\u0446\u044B \u043F\u0440\u043E\u0434\u0430\u0436\u0438 \u0440\u0430\u0441\u0445\u043E\u0434\u044F\u0442\u0441\u044F. \u0421\u043D\u0430\u0447\u0430\u043B\u0430 \u0443\u0442\u043E\u0447\u043D\u0438\u0442\u0435, \u0437\u0430 \u043A\u0430\u043A\u043E\u0435 \u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E \u0443\u043A\u0430\u0437\u0430\u043D\u0430 \u0446\u0435\u043D\u0430.",name:"\u041E\u0434\u0438\u043D \u0430\u0440\u0442\u0438\u043A\u0443\u043B \u0441\u043E\u043E\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0443\u0435\u0442 \u0440\u0430\u0437\u043D\u044B\u043C \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u044F\u043C. \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u0442\u043E\u0432\u0430\u0440 \u0438 \u0444\u0430\u0441\u043E\u0432\u043A\u0443.",invalid:"\u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u0430\u0440\u0442\u0438\u043A\u0443\u043B, \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435, \u0435\u0434\u0438\u043D\u0438\u0446\u0443, \u043F\u043E\u043B\u043E\u0436\u0438\u0442\u0435\u043B\u044C\u043D\u0443\u044E \u0446\u0435\u043D\u0443 \u0438 \u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E \u0441\u0442\u043E\u043B\u0431\u0446\u043E\u0432.",new:"\u0410\u0440\u0442\u0438\u043A\u0443\u043B \u043E\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442 \u0432 \u0442\u0435\u043A\u0443\u0449\u0435\u043C \u043A\u0430\u0442\u0430\u043B\u043E\u0433\u0435. \u0423\u0431\u0435\u0434\u0438\u0442\u0435\u0441\u044C, \u0447\u0442\u043E \u0442\u043E\u0432\u0430\u0440 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0442\u0435\u043B\u044C\u043D\u043E \u043D\u043E\u0432\u044B\u0439."},hint:"\u0417\u0430\u043C\u0435\u043D\u0438\u0442\u044C \u0444\u0430\u0439\u043B",open:"\u0420\u0430\u0437\u0432\u0435\u0440\u043D\u0443\u0442\u044C",no:"\u041D\u0435\u0442 \u043F\u043E\u0434\u0445\u043E\u0434\u044F\u0449\u0438\u0445 \u0441\u0442\u0440\u043E\u043A. \u0418\u0437\u043C\u0435\u043D\u0438\u0442\u0435 \u0437\u0430\u043F\u0440\u043E\u0441 \u0438\u043B\u0438 \u0444\u0438\u043B\u044C\u0442\u0440.",counter:"\u0421\u0442\u0440\u043E\u043A\u0438",of:"\u0438\u0437",row:"\u0421\u0442\u0440\u043E\u043A\u0430",wait:"\u0427\u0438\u0442\u0430\u0435\u043C \u0444\u0430\u0439\u043B\u044B\u2026",pick:"\u0412\u044B\u0431\u0440\u0430\u0442\u044C \u0444\u0430\u0439\u043B",missing:"\u0422\u0435\u043F\u0435\u0440\u044C \u0432\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0442\u043E\u0440\u043E\u0439 \u0444\u0430\u0439\u043B. \u0414\u0430\u043D\u043D\u044B\u0435 \u043F\u0440\u0438\u043C\u0435\u0440\u0430 \u043D\u0435 \u0441\u043C\u0435\u0448\u0438\u0432\u0430\u044E\u0442\u0441\u044F \u0441 \u0432\u0430\u0448\u0438\u043C\u0438.",bad:"\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043F\u0440\u043E\u0447\u0438\u0442\u0430\u0442\u044C \u0444\u0430\u0439\u043B. \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043A\u0438, \u0444\u043E\u0440\u043C\u0430\u0442 \u0438 \u043E\u0433\u0440\u0430\u043D\u0438\u0447\u0435\u043D\u0438\u044F \u0432 \u0438\u043D\u0441\u0442\u0440\u0443\u043A\u0446\u0438\u0438.",size:"\u0424\u0430\u0439\u043B \u0431\u043E\u043B\u044C\u0448\u0435 5 \u041C\u0411.",back:"\u041D\u0430\u0437\u0430\u0434",next:"\u0414\u0430\u043B\u0435\u0435",close:"\u0417\u0430\u043A\u0440\u044B\u0442\u044C",licenses:"\u041B\u0438\u0446\u0435\u043D\u0437\u0438\u0438",guide:["\u0417\u0430\u043C\u0435\u043D\u0438\u0442\u0435 \u043E\u0431\u0430 \u0444\u0430\u0439\u043B\u0430. \u0421\u043D\u0430\u0447\u0430\u043B\u0430 \u0432\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0442\u0435\u043A\u0443\u0449\u0438\u0439 \u043A\u0430\u0442\u0430\u043B\u043E\u0433, \u0437\u0430\u0442\u0435\u043C \u043F\u0440\u0430\u0439\u0441 \u043F\u043E\u0441\u0442\u0430\u0432\u0449\u0438\u043A\u0430 \u0438\u043B\u0438 \u043F\u0435\u0440\u0435\u0442\u0430\u0449\u0438\u0442\u0435 \u0438\u0445 \u043D\u0430 \u0441\u043E\u043E\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0443\u044E\u0449\u0438\u0435 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0438. \u0421\u0440\u0430\u0432\u043D\u0435\u043D\u0438\u0435 \u043D\u0430\u0447\u043D\u0451\u0442\u0441\u044F \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438.","\u0417\u0430\u0433\u043E\u043B\u043E\u0432\u043A\u0438 \u043F\u0435\u0440\u0432\u043E\u0439 \u0441\u0442\u0440\u043E\u043A\u0438 \u2014 \u0430\u0440\u0442\u0438\u043A\u0443\u043B, \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435, \u0435\u0434\u0438\u043D\u0438\u0446\u0430, \u0446\u0435\u043D\u0430. \u0412 \u043A\u0430\u0442\u0430\u043B\u043E\u0433\u0435 \u0434\u043E\u0431\u0430\u0432\u044C\u0442\u0435 \u0441\u0442\u043E\u043B\u0431\u0435\u0446 \xAB\u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\xBB. \u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435 \xAB\u0438\u043C\u043F\u043E\u0440\u0442\xBB \u0440\u0430\u0437\u0440\u0435\u0448\u0430\u0435\u0442 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0438\u0442\u044C \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435. \u041B\u044E\u0431\u0430\u044F \u0434\u0440\u0443\u0433\u0430\u044F \u043E\u0442\u043C\u0435\u0442\u043A\u0430 \u0437\u0430\u0449\u0438\u0449\u0430\u0435\u0442 \u0446\u0435\u043D\u0443.","\u041E\u0434\u043D\u0430 \u0432\u0430\u043B\u044E\u0442\u0430 \u0434\u043B\u044F \u043E\u0431\u043E\u0438\u0445 \u0444\u0430\u0439\u043B\u043E\u0432. \u0418\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0439\u0442\u0435 \u043F\u043E\u043B\u043E\u0436\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0435 \u0447\u0438\u0441\u043B\u0430 \u0441 \u0442\u043E\u0447\u043A\u043E\u0439 \u0438\u043B\u0438 \u0437\u0430\u043F\u044F\u0442\u043E\u0439 \u0438 \u043C\u0430\u043A\u0441\u0438\u043C\u0443\u043C \u0434\u0432\u0443\u043C\u044F \u0437\u043D\u0430\u043A\u0430\u043C\u0438 \u043F\u043E\u0441\u043B\u0435 \u043D\u0435\u0451. \u0410\u0440\u0442\u0438\u043A\u0443\u043B\u044B \u0445\u0440\u0430\u043D\u0438\u0442\u0435 \u043A\u0430\u043A \u0442\u0435\u043A\u0441\u0442. \u0412 \u043F\u0440\u0438\u043C\u0435\u0440\u0435 \u0446\u0435\u043D\u044B \u0432 \u0440\u0443\u0431\u043B\u044F\u0445.","CSV \u0438\u043B\u0438 XLSX, \u0434\u043E 5 \u041C\u0411 \u0438 10 000 \u0441\u0442\u0440\u043E\u043A \u0432 \u043A\u0430\u0436\u0434\u043E\u043C \u0444\u0430\u0439\u043B\u0435. \u0412 Excel \u043E\u0441\u0442\u0430\u0432\u044C\u0442\u0435 \u043E\u0434\u0438\u043D \u0432\u0438\u0434\u0438\u043C\u044B\u0439 \u043B\u0438\u0441\u0442 \u0431\u0435\u0437 \u0444\u043E\u0440\u043C\u0443\u043B \u0438 \u043E\u0431\u044A\u0435\u0434\u0438\u043D\u0451\u043D\u043D\u044B\u0445 \u044F\u0447\u0435\u0435\u043A.","\u041D\u0430\u0436\u043C\u0438\u0442\u0435 \u043D\u0430 \u0441\u0442\u0440\u043E\u043A\u0443 \u0434\u043B\u044F \u043F\u043E\u044F\u0441\u043D\u0435\u043D\u0438\u0439. \u041A\u043D\u043E\u043F\u043A\u0430 \u0441\u043A\u0430\u0447\u0438\u0432\u0430\u043D\u0438\u044F \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u0435\u0442 \u043F\u043E\u043B\u043D\u044B\u0439 \u043E\u0442\u0447\u0451\u0442 JSON, \u0441\u0443\u043C\u043C\u044B \u0432 \u0441\u043E\u0442\u044B\u0445 \u0434\u043E\u043B\u044F\u0445. \u041A\u0430\u0442\u0430\u043B\u043E\u0433 \u043E\u0441\u0442\u0430\u0451\u0442\u0441\u044F \u0431\u0435\u0437 \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0439."],templates:"\u0421\u043A\u0430\u0447\u0430\u0442\u044C \u0448\u0430\u0431\u043B\u043E\u043D\u044B CSV"},Ve={offline:"Local mode",help:"How it works",title:"Price review",sample:"Showing sample data. Select your own files to compare.",own:"Matched by SKU. Your original files stay unchanged.",reset:"Load example",export:"Download report",catalog:"Current catalog",supplier:"Supplier price list",results:"Results",query:"Search product or SKU",product:"Product",old:"Catalog",newPrice:"Supplier",diff:"Difference",result:"Decision",local:"Your files stay on this device",ALL:"All",UPDATE:"Update",REVIEW:"Review",UNCHANGED:"Unchanged",NEW:"New",ERROR:"Errors",protected:"Protected price",price:"Price changed",duplicate:"Duplicate SKU",same:"Same price",unit:"Unit mismatch",name:"Name mismatch",invalid:"Invalid row",new:"New product",why:{protected:"Manual edit or unknown price origin. Keep the existing price until confirmed.",price:"The imported price changed. SKU, name and unit match.",duplicate:"Several rows share this SKU. Check all occurrences and keep one correct price.",same:"The prices match. No change needed.",unit:"Different selling units. Confirm the quantity behind each price.",name:"The same SKU has a different product name. Check the item and pack size.",invalid:"Check the SKU, name, unit, positive price and column count.",new:"This SKU is missing from the catalog. Check that the product is new."},hint:"Replace file",open:"Show details",no:"No matching rows. Change your search or filter.",counter:"Rows",of:"of",row:"Line",wait:"Reading files\u2026",pick:"Select file",missing:"Choose the other file. Sample data stays separate from your files.",bad:"Could not read the file. Check the headers, format and limits in the guide.",size:"File exceeds 5 MiB.",back:"Back",next:"Next",close:"Close",licenses:"Licenses",guide:["Replace both files. Choose a catalog and a supplier price list, or drop them into their respective slots. Review starts automatically.","First row headers are sku, name, unit, price. Add source to the catalog. Only import permits a proposed update. Other values protect the price.","Use one currency across both files. Use positive amounts with a point or comma and at most two decimal places. Store SKUs as text. The sample uses rubles.","CSV or XLSX up to 5 MiB and 10,000 rows per file. Use one visible Excel sheet without formulas or merged cells.","Select a row for details. Download exports the entire report as JSON with amounts in hundredths. The original catalog stays untouched."],templates:"Download CSV templates"};var Fr={lock:"M6 10h12v10H6zM8 10V7a4 4 0 0 1 8 0v3M12 14v2",help:"M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2l-2 2v1M12 17v.2",download:"M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",upload:"M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4",book:"M5 2h10l4 4v16H5zM14 2v5h5M8 11h8v7H8zM8 14.5h8M11 11v7",compare:"M3 8h17l-4-4M21 16H4l4 4",search:"M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5",reset:"M4 4v6h6M4 10a8 8 0 1 1 1 7",more:"m9 6 6 6-6 6",UPDATE:"M5 18 18 5M6 5h12v12",REVIEW:"M12 3 2 21h20zM12 10v4m0 3v.1",NEW:"M4 12h16M12 4v16",UNCHANGED:"m4 12 5 5L20 6",ERROR:"m6 6 12 12M6 18 18 6"};function Ke(e){let t="http://www.w3.org/2000/svg",i=document.createElementNS(t,"svg"),n=document.createElementNS(t,"path");return i.setAttribute("viewBox","0 0 24 24"),i.setAttribute("aria-hidden","true"),n.setAttribute("d",Fr[e]),i.append(n),i}for(let e of document.querySelectorAll("[data-icon]"))e.append(Ke(e.dataset.icon??""));function C(e){return document.getElementById(e)}function G(e,t="",i=""){let n=document.createElement(e);return n.className=i,n.textContent=t,n}function Qi(e,t,i){let n=G("a");n.href=URL.createObjectURL(new Blob([t],{type:i})),n.download=e,n.click(),setTimeout(()=>URL.revokeObjectURL(n.href),3e4)}var _=Pt,Bt=!0,xt=ae(...ct),he="ALL",It=0,Dt=null,Ut=C("query"),Ze=C("dialog"),oe=[null,null],ve=40,me=0,xe="";function Yi(){It=0,he="ALL",Ut.value=""}function Zi(e,t){let i=++me;Bt=!1,oe[e]=t,xt=null,xe="",Yi();let[n,r]=oe;if(oe.some(l=>l&&l.size>5242880)){Dt="size",Mt();return}if(!n||!r){Dt="missing",Mt();return}Dt="wait",Mt(),Promise.all([n.arrayBuffer(),r.arrayBuffer()]).then(([l,o])=>{i===me&&(xt=ae(new Uint8Array(l),new Uint8Array(o)),Dt=null,Mt())}).catch(l=>{i===me&&(Dt="bad",xe=l instanceof Error?l.message.slice(0,120):"",Mt())})}var Qe=[C("catalog"),C("supplier")];Qe.forEach((e,t)=>{let i=C("file".concat(t));e.onclick=()=>i.click(),i.onchange=()=>{let n=i.files?.[0];n&&Zi(t,n),i.value=""},e.ondragover=n=>{n.preventDefault(),e.classList.add("over")},e.ondragleave=()=>e.classList.remove("over"),e.ondrop=n=>{n.preventDefault(),e.classList.remove("over");let r=n.dataTransfer?.files[0];r&&Zi(t,r)}});function Ye(){let e=t=>t.replaceAll("\u041A\u043B\u0435\u0439","Adhesive").replaceAll("\u0413\u0440\u0443\u043D\u0442\u043E\u0432\u043A\u0430","Primer").replaceAll("\u041A\u0438\u0441\u0442\u044C","Brush").replaceAll(" \u043A\u0433"," kg").replaceAll(" \u043B;"," L;").replaceAll(" \u043C\u043C"," mm").replaceAll(";\u0448\u0442;",";pc;");return _===Pt?ct:[e(ct[0]),e(ct[1])]}function Ji(e){_=e,Bt&&(xt=ae(...Ye()),Ut.value="",It=0),Mt()}C("reset").onclick=()=>{me++,oe.fill(null),Bt=!0,xt=ae(...Ye()),Dt=null,xe="",Yi(),Mt(),Qe[0].focus()};C("ru").onclick=()=>Ji(Pt);C("en").onclick=()=>Ji(Ve);C("download").onclick=()=>{xt&&Qi("priceguard.json",JSON.stringify(xt,null,2),"application/json")};Ut.oninput=()=>{It=0,we()};C("prev").onclick=()=>{It--,we()};C("next").onclick=()=>{It++,we()};C("close").onclick=()=>Ze.close();C("legal").onclick=()=>{C("modalHeading").textContent=_.licenses,C("contents").replaceChildren(G("pre",'MIT License\n\nCopyright (c) 2027 dairsadru\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the "Software"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n# Third-party notices\n\n## fflate 0.8.4 (MIT)\n\nMIT License\n\nCopyright (c) 2026 Arjun Barrett\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the "Software"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\n## papaparse 5.7.2 (MIT)\n\nThe MIT License (MIT)\n\nCopyright (c) 2015 Matthew Holt\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of\nthis software and associated documentation files (the "Software"), to deal in\nthe Software without restriction, including without limitation the rights to\nuse, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of\nthe Software, and to permit persons to whom the Software is furnished to do so,\nsubject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS\nFOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR\nCOPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER\nIN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN\nCONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n\n## saxes 6.0.0 (ISC)\n\nThe ISC License\n\nCopyright (c) Contributors\n\nPermission to use, copy, modify, and/or distribute this software for any\npurpose with or without fee is hereby granted, provided that the above\ncopyright notice and this permission notice appear in all copies.\n\nTHE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES\nWITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF\nMERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR\nANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES\nWHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN\nACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR\nIN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.\n\n====\n\nThe following license is the one that governed sax, from which saxes\nwas forked. Isaac Schlueter is not *directly* involved with saxes so\ndon\'t go bugging him for saxes issues.\n\nThe ISC License\n\nCopyright (c) Isaac Z. Schlueter and Contributors\n\nPermission to use, copy, modify, and/or distribute this software for any\npurpose with or without fee is hereby granted, provided that the above\ncopyright notice and this permission notice appear in all copies.\n\nTHE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES\nWITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF\nMERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR\nANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES\nWHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN\nACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR\nIN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.\n\n====\n\n`String.fromCodePoint` by Mathias Bynens is no longer used, but it can\nstill be found in old commits. It was once used according to terms of\nMIT License, as follows:\n\n    Copyright Mathias Bynens <https://mathiasbynens.be/>\n\n    Permission is hereby granted, free of charge, to any person obtaining\n    a copy of this software and associated documentation files (the\n    "Software"), to deal in the Software without restriction, including\n    without limitation the rights to use, copy, modify, merge, publish,\n    distribute, sublicense, and/or sell copies of the Software, and to\n    permit persons to whom the Software is furnished to do so, subject to\n    the following conditions:\n\n    The above copyright notice and this permission notice shall be\n    included in all copies or substantial portions of the Software.\n\n    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,\n    EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\n    MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND\n    NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE\n    LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION\n    OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION\n    WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n\n## xmlchars 2.2.0 (MIT)\n\nCopyright Louis-Dominique Dubeau and contributors to xmlchars\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of\nthis software and associated documentation files (the "Software"), to deal in\nthe Software without restriction, including without limitation the rights to\nuse, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of\nthe Software, and to permit persons to whom the Software is furnished to do so,\nsubject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS\nFOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR\nCOPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER\nIN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN\nCONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n')),Ze.showModal()};C("help").onclick=()=>{C("modalHeading").textContent=_.help;let e=C("contents");e.replaceChildren(..._.guide.map(i=>G("p",i)),G("b",_.templates));let t=G("div","","actions");Ye().forEach((i,n)=>{let r=G("button",n?_.supplier:_.catalog);r.onclick=()=>Qi(n?"supplier.csv":"catalog.csv","\uFEFF".concat(i),"text/csv"),t.append(r)}),e.append(t),Ze.showModal()};function Mt(){document.documentElement.lang=_===Pt?"ru":"en",document.title="PriceGuard \xB7 ".concat(_.title);for(let e of document.querySelectorAll("[data-t]")){let t=_[e.dataset.t];typeof t=="string"&&(e.textContent=t)}for(let[e,t]of Qe.entries())C(e?"supName":"catName").textContent=Bt?["catalog.csv","supplier.csv"][e]:oe[e]?.name??_.pick,t.title=_.hint;if(C("ru").setAttribute("aria-pressed",String(_===Pt)),C("en").setAttribute("aria-pressed",String(_===Ve)),C("subtitle").textContent=Bt?_.sample:_.own,C("reset").hidden=Bt,C("download").disabled=!xt,C("msg").hidden=!Dt,C("msg").textContent=Dt?"".concat(_[Dt]," ").concat(xe):"",C("msg").className=Dt==="bad"||Dt==="size"?"bad":"",Ut.placeholder=_.query,Ut.setAttribute("aria-label",_.query),Ut.disabled=!xt,C("help").setAttribute("aria-label",_.help),C("close").setAttribute("aria-label",_.close),C("prev").setAttribute("aria-label",_.back),C("next").setAttribute("aria-label",_.next),C("filters").replaceChildren(),C("track").replaceChildren(),xt)for(let e of["ALL",...Ki]){let t=e==="ALL"?xt.rows.length:xt.counts[e];if(!t)continue;let i=G("button",_[e],e);if(i.append(G("span",String(t))),i.setAttribute("aria-pressed",String(he===e)),i.onclick=()=>{he=e,It=0,Mt(),C("filters").querySelector(".".concat(e))?.focus()},C("filters").append(i),e!=="ALL"){let n=G("div","",e);n.style.flexGrow=String(t),C("track").append(n)}}we()}function Ge(e){return e===null?"\u2014":new Intl.NumberFormat(_===Pt?"ru-RU":"en-US",{minimumFractionDigits:e%100?2:0,maximumFractionDigits:2}).format(e/100)+(Bt?" \u20BD":"")}function Rr(e){let t=G("tr","","item"),i=G("td","","name"),n=G("button",e.name||"\u2014");n.append(G("small",[e.sku||"\u2014",e.unit,"".concat(_.row," ").concat(e.line)].filter(Boolean).join(" \xB7 "))),n.setAttribute("aria-expanded","false"),i.append(n),t.append(i);let r=e.previous!==null&&e.proposed!==null&&!["name","unit","invalid"].includes(e.reason)?e.proposed-e.previous:null;[Ge(e.previous),Ge(e.proposed),r?(r>0?"+":"")+Ge(r):"\u2014"].forEach((m,K)=>{let U=G("td",m,"amount");U.dataset.label=[_.old,_.newPrice,_.diff][K],t.append(U)});let o=G("td","","decision"),u=G("span",_[e.status],"badge ".concat(e.status));u.prepend(Ke(e.status)),o.append(u,G("small",_[e.reason]));let c=G("td","","arrow");c.append(Ke("more")),t.append(o,c);let v=G("tr","","extra"),E=G("td");E.colSpan=6,E.append(G("strong",_.why[e.reason]));let f=e.catalogLine===null?"":"".concat(_.catalog," \xB7 ").concat(_.row," ").concat(e.catalogLine," \u2014 ").concat(e.oldName," (").concat(e.oldUnit,")");E.append(G("p",f),G("p","".concat(_.supplier," \xB7 ").concat(_.row," ").concat(e.line," \u2014 ").concat(e.name," (").concat(e.unit,")"))),v.append(E),v.hidden=!0,t.onclick=()=>{v.hidden=!v.hidden,n.setAttribute("aria-expanded",String(!v.hidden)),t.classList.toggle("open",!v.hidden)},C("rows").append(t,v)}function we(){let e=Ut.value.trim().toLowerCase(),t=(xt?.rows??[]).filter(n=>(he==="ALL"||n.status===he)&&[n.name,n.sku].some(r=>r.toLowerCase().includes(e))),i=It*ve;C("rows").replaceChildren();for(let n of t.slice(i,i+ve))Rr(n);C("empty").hidden=!!t.length||!xt,C("empty").textContent=_.no,C("counter").textContent=t.length?"".concat(_.counter," ").concat(i+1,"\u2013").concat(Math.min(i+ve,t.length)," ").concat(_.of," ").concat(t.length):"",C("prev").hidden=It===0,C("next").hidden=i+ve>=t.length}Mt();})();
+/*! Bundled license information:
+
+papaparse/papaparse.min.js:
+  (* @license
+  Papa Parse
+  v5.7.2
+  https://github.com/mholt/PapaParse
+  License: MIT
+  *)
+
+xmlchars/xml/1.0/ed5.js:
+  (**
+   * Character classes and associated utilities for the 5th edition of XML 1.0.
+   *
+   * @author Louis-Dominique Dubeau
+   * @license MIT
+   * @copyright Louis-Dominique Dubeau
+   *)
+
+xmlchars/xml/1.1/ed2.js:
+  (**
+   * Character classes and associated utilities for the 2nd edition of XML 1.1.
+   *
+   * @author Louis-Dominique Dubeau
+   * @license MIT
+   * @copyright Louis-Dominique Dubeau
+   *)
+
+xmlchars/xmlns/1.0/ed3.js:
+  (**
+   * Character class utilities for XML NS 1.0 edition 3.
+   *
+   * @author Louis-Dominique Dubeau
+   * @license MIT
+   * @copyright Louis-Dominique Dubeau
+   *)
+*/
+</script>
+</body></html>

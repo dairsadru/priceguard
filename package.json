@@ -1,0 +1,49 @@
+{
+  "name": "@dairsadru/priceguard",
+  "version": "0.1.0",
+  "author": "dairsadru",
+  "description": "Review supplier price changes locally before importing a catalog",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "priceguard": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY.md"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "compile": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit && tsc -p demo/tsconfig.json --noEmit",
+    "lint": "biome lint src demo/main.ts demo/words.ts test scripts",
+    "test": "npm run compile && node --test --test-concurrency=1 test/*.test.mjs",
+    "build": "npm run compile && node scripts/build.mjs"
+  },
+  "dependencies": {
+    "fflate": "0.8.4",
+    "papaparse": "5.7.2",
+    "saxes": "6.0.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@types/node": "22.20.8",
+    "@types/papaparse": "5.5.3",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  }
+}
