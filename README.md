@@ -2,11 +2,15 @@
 
 **Review supplier price changes before updating a store catalog.** Compare two CSV or XLSX files locally. See which prices would change, which lines conflict with a manual edit and which SKUs appear twice. PriceGuard produces a report and leaves both input files untouched.
 
-[Russian quick start](START-RU.md) · [Example catalog](examples/catalog.csv) · [Supplier file](examples/supplier.csv) · [Expected JSON](examples/report.json) · [MIT](LICENSE)
+[**Download the offline demo and source (ZIP)**](https://github.com/dairsadru/priceguard/archive/refs/heads/main.zip) · [Инструкция на русском](START-RU.md) · [MIT](LICENSE)
 
 ## Try it in a minute
 
-Open the standalone **PriceGuard.html** in a modern browser. Switch to EN for English. The embedded example runs offline. Select **Review** and expand the first product. Replace both sample files to compare your own data. Download exports the entire report, even when a filter is active.
+1. Extract the ZIP and open **PriceGuard.html** in a modern browser. The demo runs offline without installing Node.js.
+2. Switch to **EN**, select **Review** and expand the first product. The supplier lists 390 for a 5 kg pack. The catalog price of 450 was set manually, so the change needs review.
+3. Use **Download report** to save the full report, even when a filter is active. To try your own data, replace both sample files.
+
+[Example catalog](examples/catalog.csv) · [Supplier file](examples/supplier.csv) · [Expected JSON](examples/report.json) · [Local test results](docs/verification.md)
 
 | SKU | Catalog | Supplier | Decision |
 | --- | ---: | ---: | --- |
