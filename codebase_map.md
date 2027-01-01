@@ -10,5 +10,6 @@ Use Node 22.12+ and npm. See [requirements](product_spec.md), [implementation co
 | src/cli.ts | Read-only file handling | Node fs and compare | Two inputs, stdout report and exit status | cli.test.mjs |
 | demo/index.html, style.css, main.ts, words.ts | Local review, filters, language and report | compare, browser file APIs | No persistent state | test/browser.mjs |
 | scripts/build.mjs | Bundle standalone HTML | esbuild, demo, example CSV and license files | site/index.html | output comparison and browser smoke |
+| scripts/web.mjs, web/ | Add bilingual introduction, inline illustration and GitHub feedback | built HTML, static fragments | site/public/index.html and PriceGuard.html | test/web.test.mjs and test/web-browser.mjs |
 
 Run npm test, npm run check, npm run lint and npm run build. See README.md for CLI and Playwright usage. Tests live under test/. PriceGuard.html is a distribution copy of the demo.

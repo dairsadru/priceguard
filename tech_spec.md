@@ -11,7 +11,14 @@ REQ-03 → src/cli.ts reads two positional paths under Node. stdout JSON report,
 
 Design contract · [Carbon](https://carbondesignsystem.com/components/data-table/usage/) and [GOV.UK](https://design-system.service.gov.uk/components/table/) inform the table toolbar, visible column labels and numeric alignment. Two replaceable files above a review table. Use clear text next to status icons, keyboard focus, readable narrow layouts, explicit empty/error states. A local demo starts with the acceptance example. Verify 320, 768, 1024 and 1440 widths.
 
-REQ-04 → scripts/build.mjs and demo/. Embed examples, CSS, JS and license notices in one HTML file. Local staging serves only built files on loopback. Roll back by replacing that file with a known build. No production service.
+REQ-04 → scripts/build.mjs and demo/. Embed examples, CSS, JS and license notices in one HTML file. Local staging serves only built files on loopback. Roll back by replacing that file with a known build.
+
+## Public site and release · 2027-01-01
+AC-10 · The hosted page may receive a provider script. The offline download therefore uses a data URL embedded during the build, containing exactly the checked bytes. No network request or runtime file generation is required to save the demo. Direct HTML navigation is distinct from downloading the release.
+
+REQ-05/06 → scripts/web.mjs generates site/public/index.html from the just-built offline page and web/ fragments. It must preserve the bundled JS and CSP, use document language for bilingual copy, fail on missing insertion points and copy the original as PriceGuard.html. The only other navigation is to explicit GitHub links with no opener or referrer. Static Sites hosts the two files. No API, cookies set by this app, authentication, payment, storage, schema or migration. The host can receive ordinary page requests. File data stays local.
+
+REQ-07 → manual publication from the reviewed commit. Stage both files on loopback first. Verify deployment and matching release assets before announcing availability. GitHub Actions stays disabled. Use GitHub CLI 2.96.0 with [release create](https://cli.github.com/manual/gh_release_create) and [repository metadata](https://cli.github.com/manual/gh_repo_edit). Keep the previous runtime versions. See [download behavior](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a) and [connect-src](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/connect-src). Hosting uses the static manifest from Sites 1.1.7.
 
 The sample labels and templates follow the UI language. Uploaded records are never translated. The help button retains an accessible name on compact screens. Strict type checking remains enabled for all local TypeScript. Declaration checking of dependencies is skipped due to four TS2344 diagnostics in saxes 6.0.0.
 

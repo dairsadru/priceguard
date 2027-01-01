@@ -10,4 +10,11 @@ Shop operators and developers need to see the effect of a supplier price list be
 | REQ-03 Review locally by command or in a browser. | AC-04 A JSON report from the command includes totals, reasons and line references. Bad files exit unsuccessfully. AC-05 A standalone demo starts with sample files, accepts replacements, switches RU/EN, filters, searches, shows details, downloads JSON, resets and recovers after errors. Works on phones and desktop. |
 | REQ-04 Distribute a self-contained example. | AC-06 Document use, constraints, MIT terms and third-party notices. Include sample inputs, the expected report and locally reproducible checks. |
 
-Scope ends at review. No price application, production data, external access, user accounts or deployment. Publication and external validation are separate decisions.
+Scope ends at review. No price application, production data or user accounts. The offline edition remains self-contained.
+
+## Public edition · v0.1.0
+REQ-05 · A visitor can try the actual review immediately, switch between Russian and English, compare their own files in the browser, and download the offline edition. A missing or unreadable file must never leave a stale proposal on screen. The site has no upload service.
+
+REQ-06 · A visitor can open the project or leave feedback voluntarily. Explain that issues are public and request only synthetic examples. Never attach a report or identify a visitor. External feedback and adoption are outcomes to measure separately.
+
+REQ-07 · A developer can download an identifiable GitHub release containing the tested HTML, source ZIP, release notes, site link and integrity checksums. No package registry or automatic build service.

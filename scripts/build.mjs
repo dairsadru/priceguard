@@ -1,5 +1,6 @@
 import { build } from "esbuild";
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { buildWeb } from "./web.mjs";
 const read = (path) => readFileSync(path, "utf8");
 const result = await build({
   entryPoints: ["demo/main.ts"],
@@ -23,3 +24,4 @@ const html = read("demo/index.html")
 mkdirSync("site", { recursive: true });
 writeFileSync("site/index.html", html);
 console.log("Built site/index.html", Buffer.byteLength(html), "bytes");
+buildWeb(html);

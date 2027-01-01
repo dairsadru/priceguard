@@ -26,3 +26,20 @@ Jev requested manual assessment of change scope because its confidence was low. 
 The final bundle also escapes literal tabs in generated XML tables by disabling template literals in esbuild output. A packaging-only review again flagged scope uncertainty. The option only affects emitted JavaScript. Verified both isolated and working builds produced identical files, git whitespace checks passed, and the final Playwright runs passed after this packaging change.
 
 Staging was a local loopback copy of the static site. Production rollout, independent use and user acceptance remain unverified.
+
+## Public site · v0.1.0
+
+The first local website test run passed the existing engine check and failed three new checks for the demo entry, feedback link and offline download. After implementation, npm test passed 23/23, npm run check and npm run build passed. Biome reported four style suggestions in the new browser test. After applying them, npm run lint passed on 14 files.
+
+| Criterion | Staging evidence |
+|---|---|
+| AC-07 | Playwright MCP, one sequential page. Russian and English passed at 320, 390, 768, 1024 and 1440 pixels. Keyboard activation opened a five-row review. |
+| AC-08 | Same embedded JavaScript and offline HTML. The shared smoke test passed, including bad input, recovery, literal HTML text, filtering, pagination and JSON download. Two XLSX samples produced five decisions, three for review. No page errors or additional requests during file processing. |
+| AC-09 | The visitor must choose to leave the page. The issue URL stays constant after file selection. The site asks for fictional data only and sends no prices or personal information to GitHub. |
+| AC-10 | The HTML download completed and the local distribution copy matched the checked file. Verify public release availability separately using the release history. |
+
+This static site has no user account, payments, application database, analytics or price upload endpoint. The web host can observe ordinary requests for pages. GitHub controls sign-in and public issue content. No independent adoption is claimed.
+
+### Download integrity follow-up
+
+The host appended its own script to HTML responses. A regression test confirmed that the original download link still relied on that response. The final link embeds the known file as binary data at build time. After the fix, npm test passed **24/24**, lint and build passed, and the two-language Playwright check passed again. The only rendered change was one link target. The local browser download and data retrieved from the public link matched the original HTML byte for byte. SHA-256 of PriceGuard.html is `6babf6ec910226b1298908105e90b0530e0ef1eae182f121c474894ce4866995`.

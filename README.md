@@ -2,11 +2,11 @@
 
 **Review supplier price changes before updating a store catalog.** Compare two CSV or XLSX files locally. See which prices would change, which lines conflict with a manual edit and which SKUs appear twice. PriceGuard produces a report and leaves both input files untouched.
 
-[**Download the offline demo and source (ZIP)**](https://github.com/dairsadru/priceguard/archive/refs/heads/main.zip) · [Инструкция на русском](START-RU.md) · [MIT](LICENSE)
+[**Try the live demo**](https://priceguard.buddinggear32.chatgpt.site/) · [Offline demo and source (ZIP)](https://github.com/dairsadru/priceguard/archive/refs/heads/main.zip) · [Инструкция на русском](START-RU.md) · [MIT](LICENSE)
 
 ## Try it in a minute
 
-1. Extract the ZIP and open **PriceGuard.html** in a modern browser. The demo runs offline without installing Node.js.
+1. [Open the example](https://priceguard.buddinggear32.chatgpt.site/#review) or extract the ZIP and open **PriceGuard.html** in a modern browser. The offline demo works without installing Node.js.
 2. Switch to **EN**, select **Review** and expand the first product. The supplier lists 390 for a 5 kg pack. The catalog price of 450 was set manually, so the change needs review.
 3. Use **Download report** to save the full report, even when a filter is active. To try your own data, replace both sample files.
 
@@ -23,7 +23,7 @@ The download contains three rows for review, one proposed update and one unchang
 
 ## Build from source
 
-Use Node.js 22.12 or newer and npm. The local package is unpublished. The browser build creates a self-contained file in `site/index.html`. The top-level demo is a copy for readers of the distribution.
+Use Node.js 22.12 or newer and npm. The local package is unpublished. The browser build creates a self-contained file in `site/index.html` and the public edition in `site/public/`. The top-level demo is a copy for readers of the distribution.
 
 ```sh
 npm ci --ignore-scripts --no-audit --no-fund
@@ -79,6 +79,6 @@ npm run build
 
 To run the browser checks with an existing Playwright setup, open the built HTML in a Page and call `await smoke(page)` and `await mobileEnglish(page)` from [test/browser.mjs](test/browser.mjs). Also compare the two example workbooks. Use one browser worker.
 
-When reporting a problem, include a **fictional** two-row example with the headers, the actual decision and the expected one. Never attach a real supplier export or personal data. For code changes, include a regression test and keep the reporting path read-only.
+**[Leave feedback or report a problem](https://github.com/dairsadru/priceguard/issues/new)**. Try changing the pack size on an example row without changing its SKU. Did the report explain the conflict? Issues are public. Include a fictional two-row example, the actual decision and the expected one. Never attach a real supplier export, report or personal data. For code changes, include a regression test and keep the reporting path read-only.
 
 MIT © 2027 dairsadru. See [third-party notices](THIRD_PARTY.md).
